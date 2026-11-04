@@ -32,8 +32,8 @@ const YAHOO_MARKETS = [
   { name: "USD / BRL",           ticker: "USDBRL=X",  region: "FOREX", flags: ["us", "br"], dec: 4 },
   { name: "USD / ARS",           ticker: "USDARS=X",  region: "FOREX", flags: ["us", "ar"] },
   // Miners
-  { name: "AG",    ticker: "AG",   region: "MINERS", icon: "🥈" },
   { name: "GDX",   ticker: "GDX",  region: "MINERS", icon: "🥇" },
+  { name: "GDXJ",  ticker: "GDXJ", region: "MINERS", icon: "🥇" },
   { name: "NUGT",  ticker: "NUGT", region: "MINERS", icon: "🥇" },
   { name: "GDXU",  ticker: "GDXU", region: "MINERS", icon: "🥇" },
 
