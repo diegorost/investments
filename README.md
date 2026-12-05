@@ -25,6 +25,9 @@ Análisis detallado de un ticker individual, con datos diarios e intradía desde
 - Tablas de Top Highs & Lows intradía (10/15/20/30) ordenables por columna.
 - Exportación a CSV y toggle de tema claro/oscuro/clásico.
 
+### miners-tracking
+Dashboard en Python (Flask) para seguir la cartera modelo de The Daily Gold Premium (edición #1015, 29-nov-2026). Muestra cada empresa con precio actual, máximo de 52 semanas (ATH), % bajo el ATH, tier (etiquetas de miners-uplift, o por capitalización cuando no existen), cambio de precio (hoy, 5D, 1M, 3M, 6M, YTD, 1Y) mediante un selector, peso en la cartera y rating (Hold/Buy). Los precios vienen de la API de chart de Yahoo Finance, la misma que usa el Worker de `miners-uplift`. Las empresas y pesos están en `companies.py`. Es una web app de Flask que corre localmente con `python app.py` (http://127.0.0.1:5000); aún no está publicada en internet. No tiene Worker. Caché y auto-refresh de 5 minutos, y botón "Refresh prices". Incluye una segunda tabla "Re-buy" con Snowline Gold y New Pacific Metals. Cada tabla tiene filtros por columna, orden (asc/desc/reset) y recuerda sus filtros y orden al recargar.
+
 ## Otras carpetas
 
 - **archive**: Versiones anteriores en Python de los proyectos anteriores (`investing-calculator-py`, `miners-uplift-py`, `price-date-py`, `stock-exchanges-py`, `ticker-analysis-py`), reemplazadas por las versiones actuales basadas en Cloudflare Workers.
