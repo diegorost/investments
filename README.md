@@ -1,20 +1,19 @@
 # Investments
 
-Conjunto de mini-aplicaciones web relacionadas con inversiones y mercados financieros. Cada proyecto es un sitio estático (`index.html`); los que necesitan datos en vivo incluyen su propio Worker de Cloudflare en la subcarpeta `worker/` (`index.js` + `wrangler.toml`), que actúa como proxy hacia la API de Yahoo Finance. Los Workers son independientes por proyecto (`miners-uplift`, `price-date`, `stock-exchanges` y `ticker-analysis`); `investing-calculator` no tiene Worker.
+Conjunto de mini-aplicaciones web relacionadas con inversiones y mercados financieros. La mayoría son sitios estáticos (`index.html`). Los que necesitan datos en vivo incluyen un Worker de Cloudflare en la subcarpeta `worker/` (`index.js` + `wrangler.toml`), que actúa como proxy hacia la API de Yahoo Finance. Cada Worker es independiente del resto.
+
+Proyectos con Worker activo: `price-date`, `stock-exchanges` y `ticker-analysis`. `investing-calculator` es estático y no tiene Worker. `miners-tracking` es una app de Python (Flask) que consulta Yahoo Finance directamente, sin Worker.
 
 ## Proyectos
 
 ### investing-calculator
-Calculadora de interés compuesto. Permite simular el crecimiento de una inversión a lo largo del tiempo según aportes, tasa de interés y plazo, mostrando el resultado en un gráfico (Chart.js). Es un sitio puramente estático, sin Worker asociado. Incluye toggle de tema claro/oscuro.
-
-### miners-uplift
-Dashboard de ETFs de empresas mineras de metales preciosos (oro y plata), como RING, AUAU, GDX, GDXJ, SLVP, SIL y SILJ. El Worker expone dos endpoints sobre Yahoo Finance: `/api/etf-prices` (precio actual, ATH y % bajo el máximo de cada ETF) y `/api/stock-prices?tickers=...` (mismos datos en lote para los tickers individuales de cada holding, hasta 50 por llamada). El frontend fusiona los precios en `knownData` y re-renderiza las tablas. Incluye una barra de estado fija con botones para refrescar precios (todos, solo oro, solo plata o solo ETFs); "Refresh All" también actualiza las holdings. Al cargar la página se ejecuta un `refreshEtfs('all')` y, durante el horario de mercado de EE.UU. (9:30-20:00 hora de Nueva York), un auto-refresco unificado cada 15 minutos que actualiza tanto los ETFs como las holdings.
+Calculadora de interés compuesto. Permite simular el crecimiento de una inversión según aportes, tasa de interés y plazo, mostrando el resultado en un gráfico (Chart.js). Sitio estático, sin Worker. Incluye toggle de tema claro/oscuro.
 
 ### price-date
-Herramienta de consulta de precios históricos de un ticker en una fecha determinada. El Worker obtiene la serie de precios diarios desde Yahoo Finance para un rango de fechas y la devuelve en formato JSON para que el frontend la muestre.
+Consulta de precios de entrada y salida para uno o varios tickers. Dado un ticker y dos fechas, devuelve el precio de cada fecha (con la fecha efectiva de cotización) y el retorno porcentual entre ambas. El Worker expone `/price?ticker=...&entry=...&exit=...` sobre Yahoo Finance.
 
 ### stock-exchanges
-Visualización del estado de los principales mercados/índices bursátiles del mundo ("World Markets"): S&P 500, NASDAQ, Dow Jones, Russell 2000, VIX, forex, futuros/metales, mineras, una sección Tech (ETFs tecnológicos y apalancados) y acciones chilenas seleccionadas. El Worker trae las cotizaciones desde Yahoo Finance. El frontend organiza las secciones en un layout de 3 columnas con drag-and-drop, cuyo orden se persiste en `localStorage`, e incluye toggle de tema claro/oscuro.
+Visualización del estado de los principales mercados e índices bursátiles ("World Markets"): S&P 500, NASDAQ, Dow Jones, Russell 2000, VIX, forex, futuros/metales, mineras, una sección Tech (ETFs tecnológicos y apalancados) y acciones chilenas seleccionadas. El Worker (`/api/yahoo`) trae las cotizaciones desde Yahoo Finance. El frontend organiza las secciones en un layout de 3 columnas con drag-and-drop, cuyo orden se guarda en `localStorage`, e incluye toggle de tema claro/oscuro.
 
 ### ticker-analysis
 Análisis detallado de un ticker individual, con datos diarios e intradía desde Yahoo Finance (`/api/ticker` y `/api/intraday`). Incluye:
@@ -26,8 +25,30 @@ Análisis detallado de un ticker individual, con datos diarios e intradía desde
 - Exportación a CSV y toggle de tema claro/oscuro/clásico.
 
 ### miners-tracking
-Dashboard en Python (Flask) para seguir la cartera modelo de The Daily Gold Premium (edición #1015, 29-nov-2026). Muestra cada empresa con precio actual, máximo de 52 semanas (ATH), % bajo el ATH, tier (etiquetas de miners-uplift, o por capitalización cuando no existen), cambio de precio (hoy, 5D, 1M, 3M, 6M, YTD, 1Y) mediante un selector, peso en la cartera y rating (Hold/Buy). Los precios vienen de la API de chart de Yahoo Finance, la misma que usa el Worker de `miners-uplift`. Las empresas y pesos están en `companies.py`. Es una web app de Flask que corre localmente con `python app.py` (http://127.0.0.1:5000); aún no está publicada en internet. No tiene Worker. Caché y auto-refresh de 5 minutos, y botón "Refresh prices". Incluye una segunda tabla "Re-buy" con Snowline Gold y New Pacific Metals. Cada tabla tiene filtros por columna, orden (asc/desc/reset) y recuerda sus filtros y orden al recargar.
+Dashboard en Python (Flask) para seguir la cartera modelo de The Daily Gold Premium (edición #1015, 29-nov-2026) y una lista de recompra (Snowline Gold y New Pacific Metals). Por cada empresa muestra precio actual, máximo de 52 semanas (ATH), % bajo el ATH, tier, cambio de precio (hoy, 5D, 1M, 3M, 6M, YTD, 1Y) mediante un selector, peso en la cartera y rating.
 
-## Otras carpetas
+- Precios desde la API de chart de Yahoo Finance, la misma que usa el Worker de miners-uplift (ahora en `archive/`).
+- Tiers tomados de miners-uplift; para Liberty Gold y Unico Silver se calculan por capitalización.
+- Cada tabla tiene filtros por columna, orden (asc/desc/reset) y recuerda filtros, orden y período al recargar.
+- Caché y auto-refresh de 5 minutos.
+- Empresas y pesos en `companies.py`.
 
-- **archive**: Versiones anteriores en Python de los proyectos anteriores (`investing-calculator-py`, `miners-uplift-py`, `price-date-py`, `stock-exchanges-py`, `ticker-analysis-py`), reemplazadas por las versiones actuales basadas en Cloudflare Workers.
+Ejecución local:
+```
+cd miners-tracking
+pip install -r requirements.txt
+python app.py        # abre http://127.0.0.1:5000
+```
+Es una web app que solo corre en el computador donde se ejecuta; aún no está publicada en internet.
+
+## Archivo (`archive/`)
+
+Versiones anteriores de proyectos, reemplazadas por las versiones actuales:
+
+- **investing-calculator-py**: versión en Python de la calculadora de interés compuesto.
+- **miners-uplift**: dashboard de ETFs de empresas mineras de oro y plata (RING, AUAU, GDX, GDXJ, SLVP, SIL, SILJ), con holdings y precios. Su Worker (`archive/miners-uplift/worker`) expone `/api/etf-prices` y `/api/stock-prices`. Incluye barra de estado con botones de refresco y auto-refresco de 15 minutos durante el horario de mercado de EE.UU.
+- **miners-uplift-py**: versión en Python de miners-uplift, con app Flask y generación de HTML.
+- **price-date-py**: versión en Python de price-date.
+- **stock-exchanges-py**: versión en Python de stock-exchanges.
+- **strategy-trackers**, **strategy-trackers-api** y **strategy-trackers-py**: seguimiento de estrategias, en versión estática con su API (Worker), y en Python.
+- **ticker-analysis-py**: versión en Python de ticker-analysis.
