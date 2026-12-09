@@ -125,38 +125,66 @@ h1 { color: #1a1a1a; font-size: 2.6em; margin: 0; text-align: center; flex: 1; }
 .metal-section { display: none; }
 .metal-section.active { display: block; }
 
-/* ===== Dark theme (local preview) ===== */
-body { background: #0f172a; color: #e2e8f0; }
-.container { background: #1e293b; box-shadow: 0 2px 12px rgba(0,0,0,0.5); }
-.tab-btn { background: #334155; color: #cbd5e1; }
-.tab-btn:hover { background: #475569; color: #f1f5f9; }
-.tab-btn.active { background: #1e293b; color: #fbbf24; border-bottom: 3px solid #1e293b; box-shadow: 0 -2px 8px rgba(0,0,0,0.3); }
-.stock-table thead { background: #0f172a; }
-.stock-table th:hover { background: #334155; }
-.stock-table tbody tr:hover { background: #334155; }
-.stock-table td, .stock-table th { border-color: #334155; }
-.legend { background: #0f172a; color: #cbd5e1; }
-.footer { background: #0f172a; color: #94a3b8; }
-.filter-row td { background: #1e293b; border-bottom-color: #334155; }
-.col-filter { background: #0f172a; color: #e2e8f0; border-color: #475569; }
-.metal-silver tbody tr:hover { background: #334155; }
-.metal-silver .legend { background: #0f172a; }
-.metal-tab { background: #334155; color: #cbd5e1; }
-.metal-tab:hover { background: #475569; color: #f1f5f9; }
-.metal-tab.gold-tab.active   { background: #1e293b; color: #fbbf24; border-bottom-color: #1e293b; }
-.metal-tab.silver-tab.active { background: #1e293b; color: #93c5fd; border-bottom-color: #1e293b; }
-.tier-mega  { background: #78350f; color: #fde68a; }
-.tier-mid   { background: #1e3a8a; color: #bfdbfe; }
-.tier-junior{ background: #14532d; color: #bbf7d0; }
-.tier-micro { background: #7f1d1d; color: #fecaca; }
-.down-at-ath  { background: #14532d; color: #bbf7d0; }
-.down-0-10    { background: #713f12; color: #fef08a; }
-.down-10-20   { background: #7c2d12; color: #fed7aa; }
-.down-20-30   { background: #7f1d1d; color: #fecaca; }
-.down-unknown { background: #334155; color: #cbd5e1; }
+/* ===== New theme (palette from ticker-analysis "white"); active when body has .theme-new ===== */
+body.theme-new { background: #f4f4f8; color: #1a1a2e; }
+body.theme-new h1 { color: #1a1a2e; }
+body.theme-new .page-header { border-bottom-color: #7c3aed; }
+body.theme-new .page-date { color: #8080a0; }
+body.theme-new .container { background: #ffffff; box-shadow: 0 2px 10px rgba(26,26,46,0.08); border: 1px solid #dcdce8; }
+body.theme-new .stat-card { background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); color: #ffffff; }
+body.theme-new .stat-card h3 { color: #ffffff; }
+body.theme-new .tab-nav { border-bottom-color: #dcdce8; }
+body.theme-new .tab-btn { background: #ebebf3; color: #8080a0; }
+body.theme-new .tab-btn:hover { background: #e0e0ec; color: #1a1a2e; }
+body.theme-new .tab-btn.active { background: #ffffff; color: #7c3aed; border-bottom: 3px solid #ffffff; box-shadow: 0 -2px 8px rgba(26,26,46,0.06); }
+body.theme-new .etf-hero.ring, body.theme-new .etf-hero.auau, body.theme-new .etf-hero.gdx, body.theme-new .etf-hero.gdxj,
+body.theme-new .etf-hero.slvp, body.theme-new .etf-hero.sil, body.theme-new .etf-hero.silj { background: #f8f8fc; border: 1px solid #dcdce8; color: #1a1a2e; }
+body.theme-new .hero-stat .val.down { color: #7c3aed; }
+body.theme-new .stock-table { border-color: #dcdce8; }
+body.theme-new .stock-table thead { background: #f4f4f8; }
+body.theme-new .stock-table th { color: #4a4a6a; border-bottom-color: #dcdce8; }
+body.theme-new .stock-table th:hover { background: #ebebf3; }
+body.theme-new .stock-table th.sort-asc::after, body.theme-new .stock-table th.sort-desc::after { color: #7c3aed; }
+body.theme-new .stock-table td { border-bottom-color: #ededf4; color: #1a1a2e; }
+body.theme-new .stock-table tbody tr:hover { background: #f5f3ff; }
+body.theme-new .ticker { color: #7c3aed; }
+body.theme-new .company-name { color: #3a3a5a; }
+body.theme-new .price { color: #16a34a; }
+body.theme-new .ath-val { color: #0284c7; }
+body.theme-new .legend { background: #f8f8fc; color: #4a4a6a; }
+body.theme-new .legend strong { color: #1a1a2e; }
+body.theme-new .footer { background: #f4f4f8; color: #8080a0; }
+body.theme-new .loading { color: #8080a0; }
+body.theme-new .filter-row td { background: #f8f8fc; border-bottom-color: #dcdce8; }
+body.theme-new .col-filter { background: #ffffff; color: #1a1a2e; border-color: #cfcfe0; }
+body.theme-new .col-filter:focus { border-color: #7c3aed; }
+body.theme-new .currency { color: #8080a0; }
+body.theme-new .metal-tab-bar { border-bottom-color: #dcdce8; }
+body.theme-new .metal-tab { background: #ebebf3; color: #8080a0; }
+body.theme-new .metal-tab:hover { background: #e0e0ec; color: #1a1a2e; }
+body.theme-new .metal-tab.gold-tab.active   { background: #ffffff; color: #7c3aed; border-bottom-color: #ffffff; border-top-color: #7c3aed; }
+body.theme-new .metal-tab.silver-tab.active { background: #ffffff; color: #0284c7; border-bottom-color: #ffffff; border-top-color: #0284c7; }
+body.theme-new .metal-silver .page-header { border-bottom-color: #0284c7; }
+body.theme-new .metal-silver .stat-card { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); }
+body.theme-new .metal-silver .tab-btn.active { color: #0284c7; border-bottom-color: #ffffff; }
+body.theme-new .metal-silver .ticker { color: #0284c7; }
+body.theme-new .metal-silver .ath-val { color: #7c3aed; }
+body.theme-new .metal-silver tbody tr:hover { background: #f0f9ff; }
+body.theme-new .metal-silver .legend { background: #f8f8fc; }
+body.theme-new .tier-mega  { background: #ede9fe; color: #6d28d9; }
+body.theme-new .tier-mid   { background: #e0f2fe; color: #0369a1; }
+body.theme-new .tier-junior{ background: #dcfce7; color: #15803d; }
+body.theme-new .tier-micro { background: #fee2e2; color: #b91c1c; }
+body.theme-new .down-at-ath  { background: #dcfce7; color: #15803d; }
+body.theme-new .down-0-10    { background: #fef9c3; color: #854d0e; }
+body.theme-new .down-10-20   { background: #ffedd5; color: #9a3412; }
+body.theme-new .down-20-30   { background: #fee2e2; color: #b91c1c; }
+body.theme-new .down-30-50   { background: #fca5a5; color: #7f1d1d; }
+body.theme-new .down-50-plus { background: #dc2626; color: #ffffff; }
+body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
 </style>
 </head>
-<body>
+<body class="theme-new">
 <div id="status-bar" style="
   position:fixed; bottom:0; left:0; right:0;
   background:#1a1a2e; color:#e0e0e0;
