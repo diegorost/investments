@@ -385,9 +385,9 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
   <!-- SILVER SECTION -->
   <div id="silver-section" class="metal-section metal-silver">
     <div class="tab-nav">
-    <button class="tab-btn silj active" onclick="showSilverTab('silj')">📊 SILJ (60)</button>
+    <button class="tab-btn silj active" onclick="showSilverTab('silj')">📊 SILJ (67)</button>
     <button class="tab-btn sil" onclick="showSilverTab('sil')">📊 SIL (40)</button>
-    <button class="tab-btn slvp" onclick="showSilverTab('slvp')">📊 SLVP (37)</button>
+    <button class="tab-btn slvp" onclick="showSilverTab('slvp')">📊 SLVP (36)</button>
   </div>
 
   <!-- SLVP TAB -->
@@ -395,7 +395,7 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
     <div class="etf-hero slvp">
       <div>
         <h2>SLVP — iShares MSCI Global Silver &amp; Metals Miners</h2>
-        <p>37 holdings · 0.39% expense ratio · Pure silver &amp; metals miners</p>
+        <p>36 holdings · 0.39% expense ratio · Pure silver &amp; metals miners</p>
       </div>
       <div class="hero-stats">
         <div class="hero-stat"><div class="label">Current</div><div class="val">-</div></div>
@@ -407,8 +407,8 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
     <div class="summary-stats">
       <div class="stat-card">
         <h3>Total Holdings</h3>
-        <div class="value">37</div>
-        <p style="font-size: 0.85em; margin-top: 5px; opacity: 0.9;">As of May 12, 2026</p>
+        <div class="value">36</div>
+        <p style="font-size: 0.85em; margin-top: 5px; opacity: 0.9;">As of Dec 8, 2026</p>
       </div>
       <div class="stat-card">
         <h3>ETF Price</h3>
@@ -479,7 +479,7 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
       <div class="stat-card">
         <h3>Total Holdings</h3>
         <div class="value">40</div>
-        <p style="font-size: 0.85em; margin-top: 5px; opacity: 0.9;">As of May 13, 2026</p>
+        <p style="font-size: 0.85em; margin-top: 5px; opacity: 0.9;">As of Dec 8, 2026</p>
       </div>
       <div class="stat-card">
         <h3>ETF Price</h3>
@@ -537,7 +537,7 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
     <div class="etf-hero silj">
       <div>
         <h2>SILJ — Amplify Junior Silver Miners ETF</h2>
-        <p>60 holdings · 0.69% expense ratio · Returned +200.8% in 2025 🔥</p>
+        <p>67 holdings · 0.69% expense ratio · Returned +200.8% in 2025 🔥</p>
       </div>
       <div class="hero-stats">
         <div class="hero-stat"><div class="label">Current</div><div class="val">-</div></div>
@@ -549,8 +549,8 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
     <div class="summary-stats">
       <div class="stat-card">
         <h3>Total Holdings</h3>
-        <div class="value">60</div>
-        <p style="font-size: 0.85em; margin-top: 5px; opacity: 0.9;">As of May 14, 2026</p>
+        <div class="value">67</div>
+        <p style="font-size: 0.85em; margin-top: 5px; opacity: 0.9;">As of Dec 10, 2026</p>
       </div>
       <div class="stat-card">
         <h3>ETF Price</h3>
@@ -736,7 +736,33 @@ const goldKnownData = {
   'TLG.TO': { tier: 'Junior Dev' },
   'OGG': { tier: 'Junior Royalty' },
   'TALA.TO': { tier: 'Micro Explorer' },
-  'SIND': { tier: 'Junior Explorer' },
+  'SIND': { tier: 'Junior Explorer' },
+  // SIL/SLVP/SILJ dic-2026: tiers estimadas o heredadas por ticker base, revisar
+  'OR.TO': { tier: 'Junior Royalty' },
+  'AG.TO': { tier: 'Junior-Mid Producer' },
+  'FVI.TO': { tier: 'Mid-Tier Producer' },
+  'TFPM.TO': { tier: 'Mid-Tier Royalty' },
+  'SVM.TO': { tier: 'Mid-Tier Producer' },
+  'VZLA.TO': { tier: 'Junior-Mid Dev' },
+  'SCZ.TO': { tier: 'Junior Producer' },
+  'ASM.TO': { tier: 'Junior-Mid Producer' },
+  'USA.TO': { tier: 'Junior-Mid Producer' },
+  'NUAG.TO': { tier: 'Junior Dev' },
+  'ITR.V': { tier: 'Junior Dev' },
+  'OM.TO': { tier: 'Junior Dev' },
+  'LMCU.TO': { tier: 'Micro Explorer' },
+  'BMM.V': { tier: 'Micro Explorer' },
+  'SBMT': { tier: 'Micro Cap' },
+  'PML.V': { tier: 'Micro Cap' },
+  'BMC.AX': { tier: 'Micro Explorer' },
+  'CAMB.V': { tier: 'Micro Explorer' },
+  'IVR.AX': { tier: 'Micro Explorer' },
+  'SM.V': { tier: 'Micro Explorer' },
+  'ELO.TO': { tier: 'Micro Explorer' },
+  'BNKR.TO': { tier: 'Junior Dev' },
+  'ARD.AX': { tier: 'Micro Explorer' },
+  'DEF.V': { tier: 'Micro Explorer' },
+  'TUO.V': { tier: 'Micro Explorer' },
   // GDX/GDXJ dic-2026: tiers estimadas (sin market cap verificada), revisar
   'SXGC.TO': { tier: 'Junior Producer' },
   'MI6.AX': { tier: 'Micro Explorer' },
@@ -1525,149 +1551,155 @@ const knownData = Object.assign({}, goldKnownData, silverKnownData);
 
 function loadSilverETFData() {
   const siljData = [
-    {ticker:'AG',      name:'First Majestic Silver Corp',       weight:'10.79%'},
-    {ticker:'CDE',     name:'Coeur Mining Inc',                 weight:'9.05%'},
-    {ticker:'HL',      name:'Hecla Mining Co',                  weight:'8.76%'},
-    {ticker:'WPM',     name:'Wheaton Precious Metals Corp',     weight:'5.65%'},
-    {ticker:'HYMC',    name:'Hycroft Mining Holding Corp',      weight:'4.34%'},
-    {ticker:'EXK',     name:'Endeavour Silver Corp',            weight:'4.31%'},
-    {ticker:'KGH.WA',  name:'KGHM Polska Miedz SA',             weight:'3.89%'},
-    {ticker:'PAAS',    name:'Pan American Silver Corp',         weight:'3.88%'},
-    {ticker:'PPTA',    name:'Perpetua Resources Corp',          weight:'3.66%'},
-    {ticker:'BVN',     name:'Cia de Minas Buenaventura SAA',    weight:'3.60%'},
-    {ticker:'SSRM',    name:'SSR Mining Inc',                   weight:'3.59%'},
-    {ticker:'SVM',     name:'Silvercorp Metals Inc',            weight:'3.52%'},
-    {ticker:'SA',      name:'Seabridge Gold Inc',               weight:'2.85%'},
-    {ticker:'BOL.ST',  name:'Boliden AB',                       weight:'2.81%'},
-    {ticker:'AYA',     name:'Aya Gold & Silver Inc',            weight:'2.62%'},
-    {ticker:'OR',      name:'OR Royalties Inc',                 weight:'2.27%'},
-    {ticker:'FNV',     name:'Franco-Nevada Corp',               weight:'2.14%'},
-    {ticker:'TFPM',    name:'Triple Flag Precious Metals Corp', weight:'1.95%'},
-    {ticker:'SKE',     name:'Skeena Resources Ltd',             weight:'1.79%'},
-    {ticker:'ARTG.V',  name:'Artemis Gold Inc',                 weight:'1.73%'},
-    {ticker:'VZLA',    name:'Vizsla Silver Corp',               weight:'1.66%'},
-    {ticker:'FSM',     name:'Fortuna Mining Corp',              weight:'1.48%'},
-    {ticker:'RGLD',    name:'Royal Gold Inc',                   weight:'1.42%'},
-    {ticker:'USA',     name:'Americas Gold & Silver Corp',      weight:'1.36%'},
-    {ticker:'FRES.L',  name:'Fresnillo PLC',                    weight:'1.14%'},
-    {ticker:'ASM',     name:'Avino Silver & Gold Mines Ltd',    weight:'1.11%'},
-    {ticker:'HOC.L',   name:'Hochschild Mining PLC',            weight:'1.02%'},
-    {ticker:'TMQ',     name:'Trilogy Metals Inc',               weight:'0.98%'},
-    {ticker:'ABRA.TO', name:'AbraSilver Resource Corp',         weight:'0.94%'},
-    {ticker:'PE&OLES.MX',name:'Industrias Penoles SAB de CV',  weight:'0.77%'},
-    {ticker:'MUX',     name:'McEwen Inc',                       weight:'0.70%'},
-    {ticker:'WRN',     name:'Western Copper & Gold Corp',       weight:'0.40%'},
-    {ticker:'GGD.TO',  name:'GoGold Resources Inc',             weight:'0.39%'},
-    {ticker:'SCZ',     name:'Santacruz Silver Mining Ltd',      weight:'0.38%'},
-    {ticker:'KCN.AX',  name:'Kingsgate Consolidated Ltd',       weight:'0.28%'},
-    {ticker:'IAUX',    name:'i-80 Gold Corp',                   weight:'0.28%'},
-    {ticker:'FF',      name:'First Mining Gold Corp',           weight:'0.26%'},
-    {ticker:'OM',      name:'Osisko Metals Inc',                weight:'0.26%'},
-    {ticker:'SVL.AX',  name:'Silver Mines Ltd',                 weight:'0.21%'},
-    {ticker:'APM',     name:'Andean Precious Metals Corp',      weight:'0.19%'},
-    {ticker:'HSTR.V',  name:'Heliostar Metals Ltd',             weight:'0.15%'},
-    {ticker:'GSVR.V',  name:'Guanajuato Silver Co Ltd',         weight:'0.15%'},
-    {ticker:'CTGO',    name:'Contango Silver & Gold Inc',       weight:'0.12%'},
-    {ticker:'SVRS.V',  name:'Silver Storm Mining Ltd',          weight:'0.12%'},
-    {ticker:'PZG',     name:'Paramount Gold Nevada Corp',       weight:'0.11%'},
-    {ticker:'TUD.V',   name:'Tudor Gold Corp',                  weight:'0.10%'},
-    {ticker:'AAG.V',   name:'Aftermath Silver Ltd',             weight:'0.10%'},
-    {ticker:'AGMR.TO', name:'Silver Mountain Resources Inc',    weight:'0.09%'},
-    {ticker:'VOLCABC1',name:'Volcan Cia Minera SAA',            weight:'0.07%'},
-    {ticker:'CKG.V',   name:'Chesapeake Gold Corp',             weight:'0.06%'},
-    {ticker:'MKR.AX',  name:'Manuka Resources Ltd',             weight:'0.05%'},
-    {ticker:'CUU.V',   name:'Copper Fox Metals Inc',            weight:'0.03%'},
-    {ticker:'FPC.V',   name:'Falco Resources Ltd',              weight:'0.03%'},
-    {ticker:'IPT.V',   name:'IMPACT Silver Corp',               weight:'0.03%'},
-    {ticker:'WAM.V',    name:'Alaska Silver Corp',            weight:'0.01%'},
-    {ticker:'PML',      name:'Panoro Minerals Ltd',           weight:'0.01%'},
-    {ticker:'MFRISCOA-1.MX', name:'Minera Frisco SAB de CV',  weight:'0.00%'},
-    {ticker:'WVM.V',    name:'West Vault Mining Inc',         weight:'0.00%'},
-    {ticker:'AMM.V',    name:'Almaden Minerals Ltd',          weight:'0.00%'},
-    {ticker:'TV',       name:'Trevali Mining Corp',           weight:'0.00%'}
+    {ticker:'CDE',    name:'Coeur Mining Inc',                                weight:'10.18%'},
+    {ticker:'HL',     name:'Hecla Mining Co',                                 weight:'9.56%'},
+    {ticker:'AG',     name:'First Majestic Silver Corp',                      weight:'8.89%'},
+    {ticker:'WPM',    name:'Wheaton Precious Metals Corp',                    weight:'6.66%'},
+    {ticker:'SSRM',   name:'SSR Mining Inc',                                  weight:'4.57%'},
+    {ticker:'AYA.TO', name:'Aya Gold & Silver Inc',                           weight:'4.56%'},
+    {ticker:'EXK',    name:'Endeavour Silver Corp',                           weight:'4.21%'},
+    {ticker:'OR',     name:'OR Royalties Inc',                                weight:'3.83%'},
+    {ticker:'BVN',    name:'Cia de Minas Buenaventura ADR',                   weight:'3.06%'},
+    {ticker:'TFPM',   name:'Triple Flag Precious Metals Corp',                weight:'3.03%'},
+    {ticker:'HYMC',   name:'Hycroft Mining Holding Corp',                     weight:'3.00%'},
+    {ticker:'PPTA',   name:'Perpetua Resources Corp',                         weight:'2.96%'},
+    {ticker:'SA',     name:'Seabridge Gold Inc',                              weight:'2.92%'},
+    {ticker:'FNV',    name:'Franco-Nevada Corp',                              weight:'2.86%'},
+    {ticker:'SKE.TO', name:'Skeena Resources Ltd',                            weight:'2.77%'},
+    {ticker:'PAAS',   name:'Pan American Silver Corp',                        weight:'2.42%'},
+    {ticker:'SVM',    name:'Silvercorp Metals Inc',                           weight:'2.41%'},
+    {ticker:'VZLA',   name:'Vizsla Silver Corp',                              weight:'2.02%'},
+    {ticker:'SSMR',   name:'Sunshine Silver Mining & Ref',                    weight:'1.83%'},
+    {ticker:'RGLD',   name:'Royal Gold Inc',                                  weight:'1.59%'},
+    {ticker:'ABRA.TO',name:'AbraSilver Resource Corp',                        weight:'1.26%'},
+    {ticker:'HOC.L',  name:'Hochschild Mining PLC',                           weight:'1.25%'},
+    {ticker:'USAS',   name:'Americas Gold and Silver Corp',                   weight:'1.19%'},
+    {ticker:'ASM',    name:'Avino Silver & Gold Mines Ltd',                   weight:'1.16%'},
+    {ticker:'FRES.L', name:'Fresnillo PLC',                                   weight:'0.82%'},
+    {ticker:'SIND',   name:'Sinda Ltd',                                       weight:'0.78%'},
+    {ticker:'BOL.ST', name:'Boliden AB',                                      weight:'0.77%'},
+    {ticker:'KGH.WA', name:'KGHM Polska Miedz SA',                            weight:'0.70%'},
+    {ticker:'NEWP',   name:'New Pacific Metals Corp',                         weight:'0.69%'},
+    {ticker:'FF.TO',  name:'First Mining Gold Corp',                          weight:'0.66%'},
+    {ticker:'IAUX',   name:'i-80 Gold Corp',                                  weight:'0.63%'},
+    {ticker:'TLG.TO', name:'Troilus Mining Corp',                             weight:'0.57%'},
+    {ticker:'GGD.TO', name:'GoGold Resources Inc',                            weight:'0.54%'},
+    {ticker:'MUX',    name:'McEwen Mining Inc',                               weight:'0.52%'},
+    {ticker:'OM.TO',  name:'Osisko Metals Inc',                               weight:'0.47%'},
+    {ticker:'PE&OLES.MX',name:'Industrias Penoles SAB de CV',                    weight:'0.45%'},
+    {ticker:'SCZ.TO', name:'Santacruz Silver Mining Ltd',                     weight:'0.41%'},
+    {ticker:'TMQ',    name:'Trilogy Metals Inc',                              weight:'0.36%'},
+    {ticker:'WRN',    name:'Western Copper & Gold Corp',                      weight:'0.34%'},
+    {ticker:'LMCU.TO',name:'Lumina Metals Corp',                              weight:'0.26%'},
+    {ticker:'BMM.V',  name:'Blue Moon Metals Inc',                            weight:'0.23%'},
+    {ticker:'SVL.AX', name:'Silver Mines Ltd',                                weight:'0.20%'},
+    {ticker:'APM.TO', name:'Andean Precious Metals Corp',                     weight:'0.16%'},
+    {ticker:'SBMT',   name:'Silver Bow Mining Corp',                          weight:'0.15%'},
+    {ticker:'SVRS.V', name:'Silver Storm Mining Ltd',                         weight:'0.11%'},
+    {ticker:'PML.V',  name:'Panoro Minerals Ltd',                             weight:'0.10%'},
+    {ticker:'MFRISCOA-1.MX',name:'Minera Frisco SAB de CV',                         weight:'0.09%'},
+    {ticker:'TUD.V',  name:'Tudor Gold Corp',                                 weight:'0.09%'},
+    {ticker:'BMC.AX', name:'Bmc Minerals Ltd',                                weight:'0.08%'},
+    {ticker:'AGMR.TO',name:'Silver Mountain Resources Inc',                   weight:'0.07%'},
+    {ticker:'CAMB.V', name:'Cambria Gold Mines Inc',                          weight:'0.07%'},
+    {ticker:'GSVR.V', name:'Guanajuato Silver Co Ltd',                        weight:'0.07%'},
+    {ticker:'IVR.AX', name:'Investigator Silver Ltd',                         weight:'0.07%'},
+    {ticker:'SM.V',   name:'Sierra Madre Gold And Silver Ltd',                weight:'0.06%'},
+    {ticker:'AAG.V',  name:'Aftermath Silver Ltd',                            weight:'0.05%'},
+    {ticker:'CKG.V',  name:'Chesapeake Gold Corp',                            weight:'0.05%'},
+    {ticker:'ELO.TO', name:'Eloro Resources Ltd',                             weight:'0.05%'},
+    {ticker:'CUU.V',  name:'Copper Fox Metals Inc',                           weight:'0.04%'},
+    {ticker:'MKR.AX', name:'Manuka Resources Ltd',                            weight:'0.04%'},
+    {ticker:'FPC.V',  name:'Falco Resources Ltd',                             weight:'0.03%'},
+    {ticker:'IPT.V',  name:'IMPACT Silver Corp',                              weight:'0.03%'},
+    {ticker:'BNKR.TO',name:'Bunker Hill Silver Corp',                         weight:'0.02%'},
+    {ticker:'ARD.AX', name:'Argent Minerals Ltd',                             weight:'0.01%'},
+    {ticker:'DEF.V',  name:'Defiance Silver Corp',                            weight:'0.01%'},
+    {ticker:'WAM.V',  name:'Alaska Silver Corp',                              weight:'0.01%'},
+    {ticker:'TUO.V',  name:'Teuton Resources Corp',                           weight:'0.00%'},
+    {ticker:'WVM.V',  name:'West Vault Mining Inc',                           weight:'0.00%'},
   ];
 
   const slvpData = [
-    {ticker:'HL',         name:'Hecla Mining Co',                       weight:'13.42%'},
-    {ticker:'PE&OLES.MX', name:'Industrias Penoles SAB de CV',           weight:'11.21%'},
-    {ticker:'FRES.L',     name:'Fresnillo PLC',                          weight:'10.10%'},
-    {ticker:'AG',         name:'First Majestic Silver Corp',             weight:'9.48%'},
-    {ticker:'SVM',        name:'Silvercorp Metals Inc',                  weight:'5.04%'},
-    {ticker:'DSV',        name:'Discovery Silver Corp',                  weight:'4.76%'},
-    {ticker:'EDR.TO',     name:'Endeavour Silver Corp',                  weight:'4.29%'},
-    {ticker:'NEM',        name:'Newmont Corp',                           weight:'4.24%'},
-    {ticker:'AYA',        name:'Aya Gold & Silver Inc',                  weight:'4.20%'},
-    {ticker:'WPM',        name:'Wheaton Precious Metals Corp',           weight:'4.04%'},
-    {ticker:'AEM',        name:'Agnico Eagle Mines Ltd',                 weight:'4.03%'},
-    {ticker:'K.TO',       name:'Kinross Gold Corp',                      weight:'2.99%'},
-    {ticker:'CDE',        name:'Coeur Mining Inc (NYSE)',                 weight:'1.51%'},
-    {ticker:'CDE.TO',     name:'Coeur Mining Inc (TSX)',                  weight:'1.26%'},
-    {ticker:'PAAS',       name:'Pan American Silver Corp',               weight:'1.90%'},
-    {ticker:'ASM',        name:'Avino Silver & Gold Mines Ltd',          weight:'1.63%'},
-    {ticker:'SSRM',       name:'SSR Mining Inc',                         weight:'1.49%'},
-    {ticker:'GGD.TO',     name:'GoGold Resources Inc',                   weight:'1.42%'},
-    {ticker:'DPM.TO',     name:'Dundee Precious Metals Inc',             weight:'1.25%'},
-    {ticker:'ELD',        name:'Eldorado Gold Corp',                     weight:'1.20%'},
-    {ticker:'HAR.JO',     name:'Harmony Gold Mining Co',                 weight:'1.07%'},
-    {ticker:'2099.HK',    name:'China Gold International Resources',     weight:'1.06%'},
-    {ticker:'LUG.TO',     name:'Lundin Gold Inc',                        weight:'1.01%'},
-    {ticker:'OLA.TO',     name:'Orla Mining Ltd',                        weight:'0.97%'},
-    {ticker:'1818.HK',    name:'Zhaojin Mining Industry Co',             weight:'0.94%'},
-    {ticker:'FVI',        name:'Fortuna Mining Corp',                    weight:'0.76%'},
-    {ticker:'HOC.L',      name:'Hochschild Mining PLC',                  weight:'0.69%'},
-    {ticker:'SA',         name:'Seabridge Gold Inc',                     weight:'0.63%'},
-    {ticker:'SKE',        name:'Skeena Resources Ltd',                   weight:'0.60%'},
-    {ticker:'PPTA',       name:'Perpetua Resources Corp',                weight:'0.55%'},
-    {ticker:'TXG.TO',     name:'Torex Gold Resources Inc',               weight:'0.52%'},
-    {ticker:'APM',        name:'Andean Precious Metals Corp',            weight:'0.44%'},
-    {ticker:'HYMC',       name:'Hycroft Mining Holding Corp',            weight:'0.40%'},
-    {ticker:'KCN.AX',     name:'Kingsgate Consolidated Ltd',             weight:'0.24%'},
-    {ticker:'FFM.AX',     name:'Firefly Metals Ltd',                     weight:'0.21%'},
-    {ticker:'APX.PS',     name:'Apex Mining Inc',                        weight:'0.10%'},
-    {ticker:'BVR.AX',     name:'Bellavista Resources Ltd',               weight:'0.00%'}
+    {ticker:'HL',     name:'Hecla Mining Co',                                 weight:'12.22%'},
+    {ticker:'PE&OLES.MX',name:'Industrias Penoles SAB de CV',                    weight:'9.09%'},
+    {ticker:'AG',     name:'First Majestic Silver Corp',                      weight:'8.08%'},
+    {ticker:'FRES.L', name:'Fresnillo PLC',                                   weight:'7.67%'},
+    {ticker:'NEM',    name:'Newmont Corp',                                    weight:'6.97%'},
+    {ticker:'DSV.TO', name:'Discovery Silver Corp',                           weight:'5.14%'},
+    {ticker:'WPM',    name:'Wheaton Precious Metals Corp',                    weight:'4.82%'},
+    {ticker:'AYA',    name:'Aya Gold & Silver Inc',                           weight:'4.82%'},
+    {ticker:'AEM',    name:'Agnico Eagle Mines Ltd',                          weight:'4.65%'},
+    {ticker:'EXK',    name:'Endeavour Silver Corp',                           weight:'3.89%'},
+    {ticker:'SVM',    name:'Silvercorp Metals Inc',                           weight:'3.09%'},
+    {ticker:'K.TO',      name:'Kinross Gold',                                    weight:'2.42%'},
+    {ticker:'VZLA',   name:'Vizsla Silver Corp',                              weight:'2.21%'},
+    {ticker:'GGD.TO',    name:'Gogold Resources',                                weight:'2.00%'},
+    {ticker:'ABRA.TO',name:'AbraSilver Resource Corp',                        weight:'1.88%'},
+    {ticker:'PAAS',   name:'Pan American Silver Corp',                        weight:'1.71%'},
+    {ticker:'CDE',    name:'Coeur Mining Inc',                                weight:'1.63%'},
+    {ticker:'ASM',    name:'Avino Silver & Gold Mines Ltd',                   weight:'1.57%'},
+    {ticker:'HSLV',   name:'Highlander Silver Corp',                          weight:'1.42%'},
+    {ticker:'LUG.TO', name:'Lundin Gold Inc',                                 weight:'1.36%'},
+    {ticker:'HMY',    name:'Harmony Gold Mining Co Ltd',                      weight:'1.26%'},
+    {ticker:'NUAG',   name:'New Pacific Metals Corp',                         weight:'1.23%'},
+    {ticker:'DPM.TO', name:'DPM Metals Inc',                                  weight:'1.18%'},
+    {ticker:'ELD',    name:'Eldorado Gold Corp',                              weight:'1.17%'},
+    {ticker:'SSRM',   name:'SSR Mining Inc',                                  weight:'1.01%'},
+    {ticker:'2099.HK',name:'China Gold International Resources Corp',         weight:'0.93%'},
+    {ticker:'TXG.TO', name:'Torex Gold Resources Inc',                        weight:'0.92%'},
+    {ticker:'1818.HK',name:'Zhaojin Mining Industry Co Ltd-H',                weight:'0.84%'},
+    {ticker:'FVI.TO', name:'Fortuna Mining Corp',                             weight:'0.82%'},
+    {ticker:'APM.TO',    name:'Andean Precious Metals Corp',                     weight:'0.79%'},
+    {ticker:'SKE',    name:'Skeena Resources Ltd',                            weight:'0.73%'},
+    {ticker:'SA',     name:'Seabridge Gold Inc',                              weight:'0.63%'},
+    {ticker:'HOC.L',  name:'Hochschild Mining PLC',                           weight:'0.59%'},
+    {ticker:'PPTA',   name:'Perpetua Resources Corp',                         weight:'0.48%'},
+    {ticker:'HYMC',   name:'Hycroft Mining Holding Corp',                     weight:'0.30%'},
+    {ticker:'KCN.AX', name:'Kingsgate Consolidated Ltd',                      weight:'0.23%'},
   ];
 
   const silData = [
-    {ticker:'WPM',        name:'Wheaton Precious Metals Corp',     weight:'20.96%'},
-    {ticker:'PAAS',       name:'Pan American Silver Corp',         weight:'13.30%'},
-    {ticker:'CDE',        name:'Coeur Mining Inc',                 weight:'10.07%'},
-    {ticker:'AG',         name:'First Majestic Silver Corp',       weight:'5.14%'},
-    {ticker:'PE&OLES.MX', name:'Industrias Penoles SAB de CV',     weight:'5.04%'},
-    {ticker:'HL',         name:'Hecla Mining Co',                  weight:'4.96%'},
-    {ticker:'FRES.L',     name:'Fresnillo PLC',                    weight:'4.75%'},
-    {ticker:'OR',         name:'OR Royalties Inc',                 weight:'3.94%'},
-    {ticker:'BVN',        name:'Cia de Minas Buenaventura ADR',    weight:'3.81%'},
-    {ticker:'SSRM',       name:'SSR Mining Inc',                   weight:'3.75%'},
-    {ticker:'DSV',        name:'Discovery Silver Corp',            weight:'2.60%'},
-    {ticker:'010130.KS',  name:'Korea Zinc Co Ltd',                weight:'2.50%'},
-    {ticker:'EXK',        name:'Endeavour Silver Corp',            weight:'1.79%'},
-    {ticker:'SVM',        name:'Silvercorp Metals Inc',            weight:'1.79%'},
-    {ticker:'FVI',        name:'Fortuna Mining Corp',              weight:'1.75%'},
-    {ticker:'AYA',        name:'Aya Gold & Silver Inc',            weight:'1.58%'},
-    {ticker:'HOC.L',      name:'Hochschild Mining PLC',            weight:'1.53%'},
-    {ticker:'TFPM',       name:'Triple Flag Precious Metals Corp', weight:'1.33%'},
-    {ticker:'HYMC',       name:'Hycroft Mining Holding Corp',      weight:'1.06%'},
-    {ticker:'ABRA.TO',    name:'AbraSilver Resource Corp',         weight:'1.05%'},
-    {ticker:'USA',        name:'Americas Gold & Silver Corp',      weight:'0.85%'},
-    {ticker:'MUX',        name:'McEwen Inc',                       weight:'0.71%'},
-    {ticker:'VZLA',       name:'Vizsla Silver Corp',               weight:'0.69%'},
-    {ticker:'ASM',        name:'Avino Silver & Gold Mines Ltd',    weight:'0.66%'},
-    {ticker:'KCN.AX',     name:'Kingsgate Consolidated Ltd',       weight:'0.65%'},
-    {ticker:'GGD.TO',     name:'GoGold Resources Inc',             weight:'0.57%'},
-    {ticker:'HSLV',       name:'Highlander Silver Corp',           weight:'0.48%'},
-    {ticker:'SCZ',        name:'Santacruz Silver Mining Ltd',      weight:'0.46%'},
-    {ticker:'NUAG',       name:'New Pacific Metals Corp',          weight:'0.31%'},
-    {ticker:'ITR',        name:'Integra Resources Corp',           weight:'0.29%'},
-    {ticker:'SLVR',       name:'Silver Tiger Metals Inc',          weight:'0.20%'},
-    {ticker:'GSVR.V',     name:'Guanajuato Silver Co Ltd',         weight:'0.19%'},
-    {ticker:'ASL',        name:'Andean Silver Ltd',                weight:'0.17%'},
-    {ticker:'BRC',        name:'Blackrock Silver Corp',            weight:'0.17%'},
-    {ticker:'APM',        name:'Andean Precious Metals Corp',      weight:'0.16%'},
-    {ticker:'USL',        name:'Unico Silver Ltd',                 weight:'0.16%'},
-    {ticker:'SVL.AX',     name:'Silver Mines Ltd',                 weight:'0.15%'},
-    {ticker:'GORO',       name:'Gold Resource Corp',               weight:'0.12%'},
-    {ticker:'AAG',        name:'Aftermath Silver Ltd',             weight:'0.09%'},
-    {ticker:'SOSI',       name:'Sotkamo Silver AB',                weight:'0.08%'}
+    {ticker:'WPM',    name:'Wheaton Precious Metals Corp',                    weight:'26.11%'},
+    {ticker:'PAAS',   name:'Pan American Silver Corp',                        weight:'10.42%'},
+    {ticker:'CDE',    name:'Coeur Mining Inc',                                weight:'9.52%'},
+    {ticker:'OR.TO',  name:'Or Royalties Inc',                                weight:'5.17%'},
+    {ticker:'HL',     name:'Hecla Mining Co',                                 weight:'4.54%'},
+    {ticker:'FRES.L', name:'Fresnillo PLC',                                   weight:'4.37%'},
+    {ticker:'AG.TO',  name:'First Majestic Silver Corp',                      weight:'4.22%'},
+    {ticker:'PE&OLES.MX',name:'Industrias Penoles SAB de CV',                    weight:'3.84%'},
+    {ticker:'SSRM',   name:'SSR Mining Inc',                                  weight:'3.80%'},
+    {ticker:'DSV.TO', name:'Discovery Silver Corp',                           weight:'3.41%'},
+    {ticker:'BVN',    name:'Cia de Minas Buenaventura ADR',                   weight:'2.89%'},
+    {ticker:'010130.KS',name:'Korea Zinc Co Ltd',                               weight:'2.78%'},
+    {ticker:'AYA.TO', name:'Aya Gold & Silver Inc',                           weight:'2.45%'},
+    {ticker:'FVI.TO', name:'Fortuna Mining Corp',                             weight:'1.97%'},
+    {ticker:'TFPM.TO',name:'Triple Flag Precious Met',                        weight:'1.65%'},
+    {ticker:'EXK',    name:'Endeavour Silver Corp',                           weight:'1.58%'},
+    {ticker:'HOC.L',  name:'Hochschild Mining PLC',                           weight:'1.34%'},
+    {ticker:'SVM.TO', name:'Silvercorp Metals Inc',                           weight:'1.21%'},
+    {ticker:'VZLA.TO',name:'Vizsla Silver Corp',                              weight:'0.78%'},
+    {ticker:'ABRA.TO',name:'AbraSilver Resource Corp',                        weight:'0.73%'},
+    {ticker:'HYMC',   name:'Hycroft Mining Holding Corp',                     weight:'0.71%'},
+    {ticker:'GGD.TO', name:'GoGold Resources Inc',                            weight:'0.68%'},
+    {ticker:'SSMR',   name:'Sunshine Silver Mining & Ref',                    weight:'0.59%'},
+    {ticker:'KCN.AX', name:'Kingsgate Consolidated Ltd',                      weight:'0.54%'},
+    {ticker:'SCZ.TO', name:'Santacruz Silver Mining Ltd',                     weight:'0.54%'},
+    {ticker:'ASM.TO', name:'Avino Silver & Gold Mines',                       weight:'0.48%'},
+    {ticker:'LUNR.TO',name:'Lunr Royalties Corp',                             weight:'0.48%'},
+    {ticker:'USA.TO', name:'Americas Gold And Silver Corp',                   weight:'0.43%'},
+    {ticker:'HSLV.TO',name:'Highlander Silver Corp',                          weight:'0.40%'},
+    {ticker:'MUX',    name:'McEwen Mining Inc',                               weight:'0.39%'},
+    {ticker:'NUAG.TO',name:'New Pacific Metals Corp',                         weight:'0.36%'},
+    {ticker:'GORO',   name:'Gold Resource Corp',                              weight:'0.28%'},
+    {ticker:'SLVR.TO',name:'Silver Tiger Metals Inc',                         weight:'0.23%'},
+    {ticker:'ITR.V',  name:'Integra Resources Corp',                          weight:'0.22%'},
+    {ticker:'SVL.AX', name:'Silver Mines Ltd',                                weight:'0.17%'},
+    {ticker:'ASL.AX', name:'Andean Silver Ltd',                               weight:'0.15%'},
+    {ticker:'USL.AX', name:'Unico Silver Ltd',                                weight:'0.14%'},
+    {ticker:'APM.TO', name:'Andean Precious Metals Corp',                     weight:'0.12%'},
+    {ticker:'BRC.TO', name:'Blackrock Silver Corp',                           weight:'0.11%'},
+    {ticker:'GSVR.V', name:'Guanajuato Silver Co Ltd',                        weight:'0.09%'},
   ];
 
   renderTable('slvp', slvpData);
