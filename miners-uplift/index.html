@@ -272,14 +272,14 @@ body.theme-new .metal-copper .stock-table th.sort-asc::after, body.theme-new .me
   <!-- GOLD SECTION -->
   <div id="gold-section" class="metal-section active">
     <div class="tab-nav">
-    <button class="tab-btn ring active" onclick="showGoldTab('ring')">📊 RING (41)</button>
-    <button class="tab-btn auau"         onclick="showGoldTab('auau')">📊 AUAU (112)</button>
-    <button class="tab-btn gdx"          onclick="showGoldTab('gdx')">📊 GDX (58)</button>
+    <button class="tab-btn gdx active"   onclick="showGoldTab('gdx')">📊 GDX (58)</button>
     <button class="tab-btn gdxj"         onclick="showGoldTab('gdxj')">📊 GDXJ (149)</button>
+    <button class="tab-btn ring"         onclick="showGoldTab('ring')">📊 RING (41)</button>
+    <button class="tab-btn auau"         onclick="showGoldTab('auau')">📊 AUAU (112)</button>
   </div>
 
   <!-- RING TAB -->
-  <div id="tab-ring" class="tab-panel active">
+  <div id="tab-ring" class="tab-panel">
     <div class="etf-hero ring">
       <div>
         <h2>RING — iShares MSCI Global Gold Miners ETF</h2>
@@ -353,7 +353,7 @@ body.theme-new .metal-copper .stock-table th.sort-asc::after, body.theme-new .me
   </div>
 
   <!-- GDX TAB -->
-  <div id="tab-gdx" class="tab-panel">
+  <div id="tab-gdx" class="tab-panel active">
     <div class="etf-hero gdx">
       <div>
         <h2>GDX — VanEck Gold Miners ETF</h2>
@@ -430,8 +430,8 @@ body.theme-new .metal-copper .stock-table th.sort-asc::after, body.theme-new .me
   <!-- SILVER SECTION -->
   <div id="silver-section" class="metal-section metal-silver">
     <div class="tab-nav">
-    <button class="tab-btn silj active" onclick="showSilverTab('silj')">📊 SILJ (67)</button>
-    <button class="tab-btn sil" onclick="showSilverTab('sil')">📊 SIL (40)</button>
+    <button class="tab-btn sil active" onclick="showSilverTab('sil')">📊 SIL (40)</button>
+    <button class="tab-btn silj" onclick="showSilverTab('silj')">📊 SILJ (67)</button>
     <button class="tab-btn slvp" onclick="showSilverTab('slvp')">📊 SLVP (36)</button>
   </div>
 
@@ -507,7 +507,7 @@ body.theme-new .metal-copper .stock-table th.sort-asc::after, body.theme-new .me
   </div>
 
   <!-- SIL TAB -->
-  <div id="tab-sil" class="tab-panel">
+  <div id="tab-sil" class="tab-panel active">
     <div class="etf-hero sil">
       <div>
         <h2>SIL — Global X Silver Miners ETF</h2>
@@ -578,7 +578,7 @@ body.theme-new .metal-copper .stock-table th.sort-asc::after, body.theme-new .me
   </div>
 
   <!-- SILJ TAB -->
-  <div id="tab-silj" class="tab-panel active">
+  <div id="tab-silj" class="tab-panel">
     <div class="etf-hero silj">
       <div>
         <h2>SILJ — Amplify Junior Silver Miners ETF</h2>
@@ -653,10 +653,10 @@ body.theme-new .metal-copper .stock-table th.sort-asc::after, body.theme-new .me
   <div id="copper-section" class="metal-section metal-copper">
     <div class="tab-nav">
     <button class="tab-btn copx active" onclick="showCopperTab('copx')">📊 COPX (41)</button>
-    <button class="tab-btn copj" onclick="showCopperTab('copj')">📊 COPJ (67)</button>
-    <button class="tab-btn copp" onclick="showCopperTab('copp')">📊 COPP (79)</button>
-    <button class="tab-btn copa" onclick="showCopperTab('copa')">📊 COPA (49)</button>
     <button class="tab-btn icop" onclick="showCopperTab('icop')">📊 ICOP (64)</button>
+    <button class="tab-btn copp" onclick="showCopperTab('copp')">📊 COPP (79)</button>
+    <button class="tab-btn copj" onclick="showCopperTab('copj')">📊 COPJ (67)</button>
+    <button class="tab-btn copa" onclick="showCopperTab('copa')">📊 COPA (49)</button>
   </div>
 
   <!-- COPX TAB -->
@@ -2474,6 +2474,12 @@ async function refreshAllStocks(keys) {
   if (statusEl) statusEl.textContent = 'Last updated: ' + now.toLocaleString() + ' (' + ok + ' holdings)';
 }
 
+function formatAum(n) {
+  if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+  if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M';
+  return '$' + Math.round(n / 1e3) + 'K';
+}
+
 function updateEtfHero(cls, data) {
   if (data.current == null) return;
   const tab = document.getElementById('tab-' + cls);
@@ -2497,6 +2503,10 @@ function updateEtfHero(cls, data) {
       card.querySelector('.value').textContent = athStr;
       const p = card.querySelector('p');
       if (p) p.textContent = '% Below: ' + pctStr;
+    } else if (h3.textContent === 'AUM' && data.aum != null) {
+      card.querySelector('.value').textContent = formatAum(data.aum);
+      const p = card.querySelector('p');
+      if (p) p.textContent = 'Assets Under Mgmt';
     }
   });
 }

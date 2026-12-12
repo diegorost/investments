@@ -48,6 +48,39 @@ async function fetchQuote(ticker) {
   }
 }
 
+// Yahoo's quoteSummary needs a cookie + crumb; cached per isolate.
+let yahooAuth = null;
+
+async function getYahooAuth() {
+  if (yahooAuth && Date.now() - yahooAuth.t < 30 * 60 * 1000) return yahooAuth;
+  const r1 = await fetch("https://fc.yahoo.com", { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
+  const raw = typeof r1.headers.getSetCookie === "function" ? r1.headers.getSetCookie() : [r1.headers.get("set-cookie") || ""];
+  const cookie = raw.map((c) => c.split(";")[0]).filter(Boolean).join("; ");
+  const r2 = await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", {
+    headers: { "User-Agent": "Mozilla/5.0", Cookie: cookie },
+  });
+  const crumb = (await r2.text()).trim();
+  if (!r2.ok || !crumb || crumb.includes("<")) throw new Error("no crumb");
+  yahooAuth = { cookie, crumb, t: Date.now() };
+  return yahooAuth;
+}
+
+// ETF total assets (AUM) in USD, or null if unavailable.
+async function fetchAum(ticker) {
+  try {
+    const { cookie, crumb } = await getYahooAuth();
+    const url = `https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(ticker)}?modules=summaryDetail&crumb=${encodeURIComponent(crumb)}`;
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0", Cookie: cookie } });
+    const d = await r.json();
+    const v = d.quoteSummary.result[0].summaryDetail.totalAssets;
+    const n = v && v.raw;
+    return Number.isFinite(n) ? n : null;
+  } catch {
+    yahooAuth = null;
+    return null;
+  }
+}
+
 export default {
   async fetch(request) {
     if (request.method === "OPTIONS") {
@@ -58,7 +91,10 @@ export default {
 
     if (url.pathname === "/api/etf-prices") {
       const entries = await Promise.all(
-        Object.entries(ETFS).map(async ([cls, ticker]) => [cls, await fetchQuote(ticker)])
+        Object.entries(ETFS).map(async ([cls, ticker]) => {
+          const [q, aum] = await Promise.all([fetchQuote(ticker), fetchAum(ticker)]);
+          return [cls, { ...q, aum }];
+        })
       );
       return new Response(JSON.stringify({ etfs: Object.fromEntries(entries) }), {
         headers: { "Content-Type": "application/json", ...CORS_HEADERS },
