@@ -12,6 +12,11 @@ const ETFS = {
   slvp: "SLVP",
   sil: "SIL",
   silj: "SILJ",
+  copx: "COPX",
+  copj: "COPJ",
+  copp: "COPP",
+  copa: "COPA",
+  icop: "ICOP",
 };
 
 function round2(n) {

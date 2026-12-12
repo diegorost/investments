@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Precious Metals Miners ETF Dashboard</title>
+<title>Metals Miners ETF Dashboard</title>
 <style>
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -24,16 +24,16 @@ h1 { color: #1a1a1a; font-size: 2.6em; margin: 0; text-align: center; flex: 1; }
 .tab-btn.active { background: white; color: #92400e; border-bottom: 3px solid white; margin-bottom: -3px; box-shadow: 0 -2px 8px rgba(0,0,0,0.06); }
 .tab-btn.ring.active { border-top: 3px solid #d97706; }
 .tab-btn.auau.active { border-top: 3px solid #b45309; }
-.tab-btn.gdx.active  { border-top: 3px solid #059669; }
-.tab-btn.gdxj.active { border-top: 3px solid #7c3aed; }
+.tab-btn.gdx.active  { border-top: 3px solid #ca8a04; }
+.tab-btn.gdxj.active { border-top: 3px solid #f59e0b; }
 .tab-panel { display: none; padding-top: 25px; }
 .tab-panel.active { display: block; }
 
 .etf-hero { display: flex; align-items: center; justify-content: space-between; padding: 22px 28px; border-radius: 12px; color: white; margin-bottom: 25px; flex-wrap: wrap; gap: 20px; }
 .etf-hero.ring { background: linear-gradient(135deg, #78350f 0%, #d97706 100%); }
 .etf-hero.auau { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%); }
-.etf-hero.gdx  { background: linear-gradient(135deg, #065f46 0%, #059669 100%); }
-.etf-hero.gdxj { background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%); }
+.etf-hero.gdx  { background: linear-gradient(135deg, #854d0e 0%, #ca8a04 100%); }
+.etf-hero.gdxj { background: linear-gradient(135deg, #b45309 0%, #fbbf24 100%); }
 .etf-hero h2 { font-size: 1.6em; margin-bottom: 4px; }
 .etf-hero p  { opacity: 0.85; font-size: 0.9em; }
 .hero-stats { display: flex; gap: 25px; flex-wrap: wrap; }
@@ -91,22 +91,22 @@ h1 { color: #1a1a1a; font-size: 2.6em; margin: 0; text-align: center; flex: 1; }
 
 
 /* Silver ETF hero gradients */
-.etf-hero.slvp { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
-.etf-hero.sil  { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); }
-.etf-hero.silj { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+.etf-hero.slvp { background: linear-gradient(135deg, #475569 0%, #94a3b8 100%); }
+.etf-hero.sil  { background: linear-gradient(135deg, #334155 0%, #94a3b8 100%); }
+.etf-hero.silj { background: linear-gradient(135deg, #52525b 0%, #a1a1aa 100%); }
 
 /* Silver tab active colors */
-.tab-btn.slvp.active { border-top: 3px solid #2563eb; }
-.tab-btn.sil.active  { border-top: 3px solid #7c3aed; }
-.tab-btn.silj.active { border-top: 3px solid #059669; }
+.tab-btn.slvp.active { border-top: 3px solid #64748b; }
+.tab-btn.sil.active  { border-top: 3px solid #475569; }
+.tab-btn.silj.active { border-top: 3px solid #94a3b8; }
 
 /* Silver theme overrides (scoped to .metal-silver) */
-.metal-silver .page-header { border-bottom-color: #2563eb; }
-.metal-silver .stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.metal-silver .tab-btn.active { color: #1e40af; border-bottom: 3px solid white; margin-bottom: -3px; box-shadow: 0 -2px 8px rgba(0,0,0,0.06); }
-.metal-silver .ticker { color: #1e40af; }
-.metal-silver .ath-val { color: #7c3aed; }
-.metal-silver tbody tr:hover { background: #f9fafb; }
+.metal-silver .page-header { border-bottom-color: #94a3b8; }
+.metal-silver .stat-card { background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%); }
+.metal-silver .tab-btn.active { color: #475569; border-bottom: 3px solid white; margin-bottom: -3px; box-shadow: 0 -2px 8px rgba(0,0,0,0.06); }
+.metal-silver .ticker { color: #475569; }
+.metal-silver .ath-val { color: #64748b; }
+.metal-silver tbody tr:hover { background: #f1f5f9; }
 .metal-silver .legend { background: #f9fafb; }
 
 
@@ -119,8 +119,8 @@ h1 { color: #1a1a1a; font-size: 2.6em; margin: 0; text-align: center; flex: 1; }
 .metal-tab.gold-tab.active   { background: white; color: #92400e; border-bottom: 3px solid white;
                                 margin-bottom: -3px; border-top: 4px solid #d97706;
                                 box-shadow: 0 -2px 10px rgba(0,0,0,0.08); }
-.metal-tab.silver-tab.active { background: white; color: #1e40af; border-bottom: 3px solid white;
-                                margin-bottom: -3px; border-top: 4px solid #2563eb;
+.metal-tab.silver-tab.active { background: white; color: #475569; border-bottom: 3px solid white;
+                                margin-bottom: -3px; border-top: 4px solid #94a3b8;
                                 box-shadow: 0 -2px 10px rgba(0,0,0,0.08); }
 .metal-section { display: none; }
 .metal-section.active { display: block; }
@@ -128,50 +128,50 @@ h1 { color: #1a1a1a; font-size: 2.6em; margin: 0; text-align: center; flex: 1; }
 /* ===== New theme (palette from ticker-analysis "white"); active when body has .theme-new ===== */
 body.theme-new { background: #f4f4f8; color: #1a1a2e; }
 body.theme-new h1 { color: #1a1a2e; }
-body.theme-new .page-header { border-bottom-color: #7c3aed; }
+body.theme-new .page-header { border-bottom-color: #d97706; }
 body.theme-new .page-date { color: #8080a0; }
 body.theme-new .container { background: #ffffff; box-shadow: 0 2px 10px rgba(26,26,46,0.08); border: 1px solid #dcdce8; }
-body.theme-new .stat-card { background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); color: #ffffff; }
+body.theme-new .stat-card { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%); color: #ffffff; }
 body.theme-new .stat-card h3 { color: #ffffff; }
 body.theme-new .tab-nav { border-bottom-color: #dcdce8; }
 body.theme-new .tab-btn { background: #ebebf3; color: #8080a0; }
 body.theme-new .tab-btn:hover { background: #e0e0ec; color: #1a1a2e; }
-body.theme-new .tab-btn.active { background: #ffffff; color: #7c3aed; border-bottom: 3px solid #ffffff; box-shadow: 0 -2px 8px rgba(26,26,46,0.06); }
+body.theme-new .tab-btn.active { background: #ffffff; color: #92400e; border-bottom: 3px solid #ffffff; box-shadow: 0 -2px 8px rgba(26,26,46,0.06); }
 body.theme-new .etf-hero.ring, body.theme-new .etf-hero.auau, body.theme-new .etf-hero.gdx, body.theme-new .etf-hero.gdxj,
 body.theme-new .etf-hero.slvp, body.theme-new .etf-hero.sil, body.theme-new .etf-hero.silj { background: #f8f8fc; border: 1px solid #dcdce8; color: #1a1a2e; }
-body.theme-new .hero-stat .val.down { color: #7c3aed; }
+body.theme-new .hero-stat .val.down { color: #b45309; }
 body.theme-new .stock-table { border-color: #dcdce8; }
 body.theme-new .stock-table thead { background: #f4f4f8; }
 body.theme-new .stock-table th { color: #4a4a6a; border-bottom-color: #dcdce8; }
 body.theme-new .stock-table th:hover { background: #ebebf3; }
-body.theme-new .stock-table th.sort-asc::after, body.theme-new .stock-table th.sort-desc::after { color: #7c3aed; }
+body.theme-new .stock-table th.sort-asc::after, body.theme-new .stock-table th.sort-desc::after { color: #d97706; }
 body.theme-new .stock-table td { border-bottom-color: #ededf4; color: #1a1a2e; }
-body.theme-new .stock-table tbody tr:hover { background: #f5f3ff; }
-body.theme-new .ticker { color: #7c3aed; }
+body.theme-new .stock-table tbody tr:hover { background: #fffbeb; }
+body.theme-new .ticker { color: #b45309; }
 body.theme-new .company-name { color: #3a3a5a; }
 body.theme-new .price { color: #16a34a; }
-body.theme-new .ath-val { color: #0284c7; }
-body.theme-new .legend { background: #f8f8fc; color: #4a4a6a; }
+body.theme-new .ath-val { color: #d97706; }
+body.theme-new .legend { background: #fffbeb; color: #4a4a6a; }
 body.theme-new .legend strong { color: #1a1a2e; }
 body.theme-new .footer { background: #f4f4f8; color: #8080a0; }
 body.theme-new .loading { color: #8080a0; }
-body.theme-new .filter-row td { background: #f8f8fc; border-bottom-color: #dcdce8; }
+body.theme-new .filter-row td { background: #fffbeb; border-bottom-color: #dcdce8; }
 body.theme-new .col-filter { background: #ffffff; color: #1a1a2e; border-color: #cfcfe0; }
-body.theme-new .col-filter:focus { border-color: #7c3aed; }
+body.theme-new .col-filter:focus { border-color: #d97706; }
 body.theme-new .currency { color: #8080a0; }
 body.theme-new .metal-tab-bar { border-bottom-color: #dcdce8; }
 body.theme-new .metal-tab { background: #ebebf3; color: #8080a0; }
 body.theme-new .metal-tab:hover { background: #e0e0ec; color: #1a1a2e; }
-body.theme-new .metal-tab.gold-tab.active   { background: #ffffff; color: #7c3aed; border-bottom-color: #ffffff; border-top-color: #7c3aed; }
-body.theme-new .metal-tab.silver-tab.active { background: #ffffff; color: #0284c7; border-bottom-color: #ffffff; border-top-color: #0284c7; }
-body.theme-new .metal-silver .page-header { border-bottom-color: #0284c7; }
-body.theme-new .metal-silver .stat-card { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); }
-body.theme-new .metal-silver .tab-btn.active { color: #0284c7; border-bottom-color: #ffffff; }
-body.theme-new .metal-silver .ticker { color: #0284c7; }
-body.theme-new .metal-silver .ath-val { color: #7c3aed; }
-body.theme-new .metal-silver tbody tr:hover { background: #f0f9ff; }
+body.theme-new .metal-tab.gold-tab.active   { background: #ffffff; color: #92400e; border-bottom-color: #ffffff; border-top-color: #d97706; }
+body.theme-new .metal-tab.silver-tab.active { background: #ffffff; color: #64748b; border-bottom-color: #ffffff; border-top-color: #94a3b8; }
+body.theme-new .metal-silver .page-header { border-bottom-color: #94a3b8; }
+body.theme-new .metal-silver .stat-card { background: linear-gradient(135deg, #64748b 0%, #cbd5e1 100%); }
+body.theme-new .metal-silver .tab-btn.active { color: #64748b; border-bottom-color: #ffffff; }
+body.theme-new .metal-silver .ticker { color: #64748b; }
+body.theme-new .metal-silver .ath-val { color: #475569; }
+body.theme-new .metal-silver tbody tr:hover { background: #f1f5f9; }
 body.theme-new .metal-silver .legend { background: #f8f8fc; }
-body.theme-new .tier-mega  { background: #ede9fe; color: #6d28d9; }
+body.theme-new .tier-mega  { background: #fef3c7; color: #92400e; }
 body.theme-new .tier-mid   { background: #e0f2fe; color: #0369a1; }
 body.theme-new .tier-junior{ background: #dcfce7; color: #15803d; }
 body.theme-new .tier-micro { background: #fee2e2; color: #b91c1c; }
@@ -182,6 +182,46 @@ body.theme-new .down-20-30   { background: #fee2e2; color: #b91c1c; }
 body.theme-new .down-30-50   { background: #fca5a5; color: #7f1d1d; }
 body.theme-new .down-50-plus { background: #dc2626; color: #ffffff; }
 body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
+
+/* Copper ETF hero gradients */
+.etf-hero.copx { background: linear-gradient(135deg, #8c4a1f 0%, #b87333 100%); }
+.etf-hero.copj { background: linear-gradient(135deg, #a8642a 0%, #d99a62 100%); }
+.etf-hero.copp { background: linear-gradient(135deg, #7a3e12 0%, #a8642a 100%); }
+.etf-hero.copa { background: linear-gradient(135deg, #9c5a24 0%, #cf8e57 100%); }
+.etf-hero.icop { background: linear-gradient(135deg, #6e3a1a 0%, #b06a35 100%); }
+
+/* Copper tab active colors */
+.tab-btn.copx.active { border-top: 3px solid #b87333; }
+.tab-btn.copj.active { border-top: 3px solid #d99a62; }
+.tab-btn.copp.active { border-top: 3px solid #a8642a; }
+.tab-btn.copa.active { border-top: 3px solid #cf8e57; }
+.tab-btn.icop.active { border-top: 3px solid #b06a35; }
+
+/* Copper theme overrides (scoped to .metal-copper) */
+.metal-copper .page-header { border-bottom-color: #b87333; }
+.metal-copper .stat-card { background: linear-gradient(135deg, #8c4a1f 0%, #d08a52 100%); }
+.metal-copper .tab-btn.active { color: #8c4a1f; border-bottom: 3px solid white; margin-bottom: -3px; box-shadow: 0 -2px 8px rgba(0,0,0,0.06); }
+.metal-copper .ticker { color: #8c4a1f; }
+.metal-copper .ath-val { color: #b87333; }
+.metal-copper tbody tr:hover { background: #fbf1e8; }
+.metal-copper .legend { background: #fbf1e8; }
+.metal-tab.copper-tab.active { background: white; color: #8c4a1f; border-bottom: 3px solid white;
+                               margin-bottom: -3px; border-top: 4px solid #b87333;
+                               box-shadow: 0 -2px 10px rgba(0,0,0,0.08); }
+body.theme-new .metal-tab.copper-tab.active { background: #ffffff; color: #b87333; border-bottom-color: #ffffff; border-top-color: #b87333; }
+body.theme-new .etf-hero.copx, body.theme-new .etf-hero.copj, body.theme-new .etf-hero.copp,
+body.theme-new .etf-hero.copa, body.theme-new .etf-hero.icop { background: #f8f8fc; border: 1px solid #dcdce8; color: #1a1a2e; }
+body.theme-new .metal-copper .page-header { border-bottom-color: #b87333; }
+body.theme-new .metal-copper .stat-card { background: linear-gradient(135deg, #b87333 0%, #e0a273 100%); }
+body.theme-new .metal-copper .tab-btn.active { color: #b87333; border-bottom-color: #ffffff; }
+body.theme-new .metal-copper .ticker { color: #b87333; }
+body.theme-new .metal-copper .ath-val { color: #8c4a1f; }
+body.theme-new .metal-copper tbody tr:hover { background: #fbf1e8; }
+body.theme-new .metal-copper .legend { background: #f8f8fc; }
+body.theme-new .metal-silver .filter-row td { background: #f1f5f9; }
+body.theme-new .metal-copper .filter-row td { background: #fbf1e8; }
+body.theme-new .metal-silver .stock-table th.sort-asc::after, body.theme-new .metal-silver .stock-table th.sort-desc::after { color: #64748b; }
+body.theme-new .metal-copper .stock-table th.sort-asc::after, body.theme-new .metal-copper .stock-table th.sort-desc::after { color: #b87333; }
 </style>
 </head>
 <body class="theme-new">
@@ -206,15 +246,19 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
     Gold Only
   </button>
   <button onclick="refreshEtfs('silver')"
-    style="padding:6px 14px;background:#1e40af;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:0.85em;">
+    style="padding:6px 14px;background:#64748b;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:0.85em;">
     Silver Only
+  </button>
+  <button onclick="refreshEtfs('copper')"
+    style="padding:6px 14px;background:#b87333;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:0.85em;">
+    Copper Only
   </button>
 </div>
 <div style="height:44px;"></div>
 <div class="container">
 
   <div class="page-header">
-    <h1> Precious Metals Miners ETF Dashboard</h1>
+    <h1> Metals Miners ETF Dashboard</h1>
     <span class="page-date" id="page-date-updated">Updated 2026-08-28 20:04</span>
     <span id="api-status-dot" title="API status" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:8px;vertical-align:middle;background:#666;"></span>
   </div>
@@ -222,6 +266,7 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
   <div class="metal-tab-bar">
     <button class="metal-tab gold-tab active"   onclick="setMetal('gold')"> GOLD MINERS</button>
     <button class="metal-tab silver-tab"         onclick="setMetal('silver')"> SILVER MINERS</button>
+    <button class="metal-tab copper-tab"         onclick="setMetal('copper')"> COPPER MINERS</button>
   </div>
 
   <!-- GOLD SECTION -->
@@ -604,6 +649,202 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
   </div>
   </div>
 
+  <!-- COPPER SECTION -->
+  <div id="copper-section" class="metal-section metal-copper">
+    <div class="tab-nav">
+    <button class="tab-btn copx active" onclick="showCopperTab('copx')">📊 COPX (41)</button>
+    <button class="tab-btn copj" onclick="showCopperTab('copj')">📊 COPJ (67)</button>
+    <button class="tab-btn copp" onclick="showCopperTab('copp')">📊 COPP (79)</button>
+    <button class="tab-btn copa" onclick="showCopperTab('copa')">📊 COPA (49)</button>
+    <button class="tab-btn icop" onclick="showCopperTab('icop')">📊 ICOP (64)</button>
+  </div>
+
+  <!-- COPX TAB -->
+  <div id="tab-copx" class="tab-panel active">
+    <div class="etf-hero copx">
+      <div>
+        <h2>COPX — Global X Copper Miners ETF</h2>
+        <p>41 holdings · Large-cap global copper miners · Holdings as of Dec 10, 2026</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="label">Current</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">52-Wk High</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">% Below</div><div class="val down">-</div></div>
+      </div>
+    </div>
+    <div class="summary-stats">
+      <div class="stat-card"><h3>Total Holdings</h3><div class="value">41</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">As of Dec 10, 2026</p></div>
+      <div class="stat-card"><h3>ETF Price</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Current</p></div>
+      <div class="stat-card"><h3>52-Wk High</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">% Below: -</p></div>
+      <div class="stat-card"><h3>Expense Ratio</h3><div class="value">N/A</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Annual fee</p></div>
+      <div class="stat-card"><h3>AUM</h3><div class="value">$4.61B</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Derived from holdings file</p></div>
+    </div>
+    <div class="legend">
+      <strong>% Below 52-Wk High:</strong>
+      <span class="leg"><span class="leg-box down-at-ath">At High</span></span>
+      <span class="leg"><span class="leg-box down-0-10">0–10%</span></span>
+      <span class="leg"><span class="leg-box down-10-20">10–20%</span></span>
+      <span class="leg"><span class="leg-box down-20-30">20–30%</span></span>
+      <span class="leg"><span class="leg-box down-30-50">30–50%</span></span>
+      <span class="leg"><span class="leg-box down-50-plus">50%+</span></span>
+      <span class="leg"><span class="leg-box down-unknown">TBD</span></span>
+    </div>
+    <div class="loading" id="loading-copx">Loading COPX holdings...</div>
+    <table class="stock-table" id="table-copx" style="display:none;">
+      <thead><tr><th>#</th><th>Ticker</th><th>Company</th><th>Tier</th><th>Current</th><th>52-Wk ATH</th><th>% Below ATH</th><th>Weight</th></tr></thead>
+      <tbody id="tbody-copx"></tbody>
+    </table>
+  </div>
+
+  <!-- COPJ TAB -->
+  <div id="tab-copj" class="tab-panel">
+    <div class="etf-hero copj">
+      <div>
+        <h2>COPJ — Sprott Junior Copper Miners ETF</h2>
+        <p>67 holdings · Junior &amp; developing copper miners · Holdings as of Dec 10, 2026</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="label">Current</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">52-Wk High</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">% Below</div><div class="val down">-</div></div>
+      </div>
+    </div>
+    <div class="summary-stats">
+      <div class="stat-card"><h3>Total Holdings</h3><div class="value">67</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">As of Dec 10, 2026</p></div>
+      <div class="stat-card"><h3>ETF Price</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Current</p></div>
+      <div class="stat-card"><h3>52-Wk High</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">% Below: -</p></div>
+      <div class="stat-card"><h3>Expense Ratio</h3><div class="value">N/A</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Annual fee</p></div>
+      <div class="stat-card"><h3>AUM</h3><div class="value">$97.6M</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Derived from holdings file</p></div>
+    </div>
+    <div class="legend">
+      <strong>% Below 52-Wk High:</strong>
+      <span class="leg"><span class="leg-box down-at-ath">At High</span></span>
+      <span class="leg"><span class="leg-box down-0-10">0–10%</span></span>
+      <span class="leg"><span class="leg-box down-10-20">10–20%</span></span>
+      <span class="leg"><span class="leg-box down-20-30">20–30%</span></span>
+      <span class="leg"><span class="leg-box down-30-50">30–50%</span></span>
+      <span class="leg"><span class="leg-box down-50-plus">50%+</span></span>
+      <span class="leg"><span class="leg-box down-unknown">TBD</span></span>
+    </div>
+    <div class="loading" id="loading-copj">Loading COPJ holdings...</div>
+    <table class="stock-table" id="table-copj" style="display:none;">
+      <thead><tr><th>#</th><th>Ticker</th><th>Company</th><th>Tier</th><th>Current</th><th>52-Wk ATH</th><th>% Below ATH</th><th>Weight</th></tr></thead>
+      <tbody id="tbody-copj"></tbody>
+    </table>
+  </div>
+
+  <!-- COPP TAB -->
+  <div id="tab-copp" class="tab-panel">
+    <div class="etf-hero copp">
+      <div>
+        <h2>COPP — Sprott Copper Miners ETF</h2>
+        <p>79 holdings · Copper miners plus Sprott Physical Copper Trust · Holdings as of Dec 10, 2026</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="label">Current</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">52-Wk High</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">% Below</div><div class="val down">-</div></div>
+      </div>
+    </div>
+    <div class="summary-stats">
+      <div class="stat-card"><h3>Total Holdings</h3><div class="value">79</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">As of Dec 10, 2026</p></div>
+      <div class="stat-card"><h3>ETF Price</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Current</p></div>
+      <div class="stat-card"><h3>52-Wk High</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">% Below: -</p></div>
+      <div class="stat-card"><h3>Expense Ratio</h3><div class="value">N/A</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Annual fee</p></div>
+      <div class="stat-card"><h3>AUM</h3><div class="value">$179.6M</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Derived from holdings file</p></div>
+    </div>
+    <div class="legend">
+      <strong>% Below 52-Wk High:</strong>
+      <span class="leg"><span class="leg-box down-at-ath">At High</span></span>
+      <span class="leg"><span class="leg-box down-0-10">0–10%</span></span>
+      <span class="leg"><span class="leg-box down-10-20">10–20%</span></span>
+      <span class="leg"><span class="leg-box down-20-30">20–30%</span></span>
+      <span class="leg"><span class="leg-box down-30-50">30–50%</span></span>
+      <span class="leg"><span class="leg-box down-50-plus">50%+</span></span>
+      <span class="leg"><span class="leg-box down-unknown">TBD</span></span>
+    </div>
+    <div class="loading" id="loading-copp">Loading COPP holdings...</div>
+    <table class="stock-table" id="table-copp" style="display:none;">
+      <thead><tr><th>#</th><th>Ticker</th><th>Company</th><th>Tier</th><th>Current</th><th>52-Wk ATH</th><th>% Below ATH</th><th>Weight</th></tr></thead>
+      <tbody id="tbody-copp"></tbody>
+    </table>
+  </div>
+
+  <!-- COPA TAB -->
+  <div id="tab-copa" class="tab-panel">
+    <div class="etf-hero copa">
+      <div>
+        <h2>COPA — Themes Copper Miners ETF</h2>
+        <p>49 holdings · Global copper miners · Holdings as of Dec 11, 2026</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="label">Current</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">52-Wk High</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">% Below</div><div class="val down">-</div></div>
+      </div>
+    </div>
+    <div class="summary-stats">
+      <div class="stat-card"><h3>Total Holdings</h3><div class="value">49</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">As of Dec 11, 2026</p></div>
+      <div class="stat-card"><h3>ETF Price</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Current</p></div>
+      <div class="stat-card"><h3>52-Wk High</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">% Below: -</p></div>
+      <div class="stat-card"><h3>Expense Ratio</h3><div class="value">N/A</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Annual fee</p></div>
+      <div class="stat-card"><h3>AUM</h3><div class="value">$9.1M</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Derived from holdings file</p></div>
+    </div>
+    <div class="legend">
+      <strong>% Below 52-Wk High:</strong>
+      <span class="leg"><span class="leg-box down-at-ath">At High</span></span>
+      <span class="leg"><span class="leg-box down-0-10">0–10%</span></span>
+      <span class="leg"><span class="leg-box down-10-20">10–20%</span></span>
+      <span class="leg"><span class="leg-box down-20-30">20–30%</span></span>
+      <span class="leg"><span class="leg-box down-30-50">30–50%</span></span>
+      <span class="leg"><span class="leg-box down-50-plus">50%+</span></span>
+      <span class="leg"><span class="leg-box down-unknown">TBD</span></span>
+    </div>
+    <div class="loading" id="loading-copa">Loading COPA holdings...</div>
+    <table class="stock-table" id="table-copa" style="display:none;">
+      <thead><tr><th>#</th><th>Ticker</th><th>Company</th><th>Tier</th><th>Current</th><th>52-Wk ATH</th><th>% Below ATH</th><th>Weight</th></tr></thead>
+      <tbody id="tbody-copa"></tbody>
+    </table>
+  </div>
+
+  <!-- ICOP TAB -->
+  <div id="tab-icop" class="tab-panel">
+    <div class="etf-hero icop">
+      <div>
+        <h2>ICOP — iShares Copper and Metals Mining ETF</h2>
+        <p>64 holdings · Copper and metals miners · Holdings as of Dec 10, 2026</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="label">Current</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">52-Wk High</div><div class="val">-</div></div>
+        <div class="hero-stat"><div class="label">% Below</div><div class="val down">-</div></div>
+      </div>
+    </div>
+    <div class="summary-stats">
+      <div class="stat-card"><h3>Total Holdings</h3><div class="value">64</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">As of Dec 10, 2026</p></div>
+      <div class="stat-card"><h3>ETF Price</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Current</p></div>
+      <div class="stat-card"><h3>52-Wk High</h3><div class="value">-</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">% Below: -</p></div>
+      <div class="stat-card"><h3>Expense Ratio</h3><div class="value">N/A</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Annual fee</p></div>
+      <div class="stat-card"><h3>AUM</h3><div class="value">$374.7M</div><p style="font-size:0.85em;margin-top:5px;opacity:0.9;">Derived from holdings file</p></div>
+    </div>
+    <div class="legend">
+      <strong>% Below 52-Wk High:</strong>
+      <span class="leg"><span class="leg-box down-at-ath">At High</span></span>
+      <span class="leg"><span class="leg-box down-0-10">0–10%</span></span>
+      <span class="leg"><span class="leg-box down-10-20">10–20%</span></span>
+      <span class="leg"><span class="leg-box down-20-30">20–30%</span></span>
+      <span class="leg"><span class="leg-box down-30-50">30–50%</span></span>
+      <span class="leg"><span class="leg-box down-50-plus">50%+</span></span>
+      <span class="leg"><span class="leg-box down-unknown">TBD</span></span>
+    </div>
+    <div class="loading" id="loading-icop">Loading ICOP holdings...</div>
+    <table class="stock-table" id="table-icop" style="display:none;">
+      <thead><tr><th>#</th><th>Ticker</th><th>Company</th><th>Tier</th><th>Current</th><th>52-Wk ATH</th><th>% Below ATH</th><th>Weight</th></tr></thead>
+      <tbody id="tbody-icop"></tbody>
+    </table>
+  </div>
+  </div>
+
   <div class="footer">
     <p><strong>Tier Classification:</strong> Mega Cap (&gt;$20B) &middot; Senior ($5B-$20B) &middot; Mid-Tier ($1B-$5B) &middot; Junior-Mid ($500M-$1B) &middot; Junior ($100M-$500M) &middot; Micro (&lt;$100M)</p>
     <p style="margin-top:6px;"><strong>Data:</strong> Yahoo Finance &middot; investing.com &middot; Updated <span id="footer-date-updated">2026-08-28 20:04</span></p>
@@ -612,6 +853,7 @@ body.theme-new .down-unknown { background: #ebebf3; color: #8080a0; }
 </div>
 <script>
 
+const COPPER_CLASSES = ['copx', 'copj', 'copp', 'copa', 'icop'];
 const tableData  = {};
 const sortState  = {};
 const filterState = {};
@@ -634,6 +876,15 @@ function getCurrency(ticker) {
   if (ticker.endsWith('.JK')) return 'IDR';
   if (ticker.endsWith('.IS')) return 'TRY';
   if (ticker.endsWith('.SS') || ticker.endsWith('.SZ')) return 'CNY';
+  if (ticker.endsWith('.ST')) return 'SEK';
+  if (ticker.endsWith('.T'))  return 'JPY';
+  if (ticker.endsWith('.WA')) return 'PLN';
+  if (ticker.endsWith('.DE')) return 'EUR';
+  if (ticker.endsWith('.SR')) return 'SAR';
+  if (ticker.endsWith('.SN')) return 'CLP';
+  if (ticker.endsWith('.MX')) return 'MXN';
+  if (ticker.endsWith('.PS')) return 'PHP';
+  if (ticker.endsWith('.LM')) return 'PEN';
   return 'USD';
 }
 
@@ -1547,7 +1798,412 @@ const silverKnownData = {
 };
 
 // Merged knownData - silver values override gold for shared tickers
-const knownData = Object.assign({}, goldKnownData, silverKnownData);
+
+// Copper ETFs (COPX, COPJ, COPP, COPA, ICOP): holdings from the CSVs in copper/.
+// Tiers are estimates (no verified market caps). Entries with current/ath 'TBD' have no Yahoo symbol.
+const copperKnownData = {
+  '0358.HK': { tier: 'Senior Producer' },
+  '1208.HK': { tier: 'Senior Producer' },
+  '2099.HK': { tier: 'Mid-Tier Producer' },
+  '2899.HK': { tier: 'Senior Producer' },
+  '2POINTZERO AD': { current: 'TBD', ath: 'TBD', pct: null },
+  '3939.HK': { tier: 'Mid-Tier Producer' },
+  '5711.T': { tier: 'Senior Producer' },
+  '5713.T': { tier: 'Senior Producer' },
+  '600362.SS': { tier: 'Senior Producer' },
+  '601899.SS': { tier: 'Senior Producer' },
+  'AAL.L': { tier: 'Mega Cap Producer' },
+  'ABX.TO': { tier: 'Senior Producer' },
+  'AMMN.JK': { tier: 'Senior Producer' },
+  'ANTO.L': { tier: 'Senior Producer' },
+  'ASM.TO': { tier: 'Mid-Tier Producer' },
+  'AT PM': { current: 'TBD', ath: 'TBD', pct: null },
+  'ATYM.L': { tier: 'Mid-Tier Producer' },
+  'BHP.AX': { tier: 'Mega Cap Producer' },
+  'BOL.ST': { tier: 'Senior Producer' },
+  'BVN': { tier: 'Mid-Tier Producer' },
+  'CAML.L': { tier: 'Mid-Tier Producer' },
+  'CGG.TO': { tier: 'Mid-Tier Producer' },
+  'CS.TO': { tier: 'Senior Producer' },
+  'CVERDEC1': { current: 'TBD', ath: 'TBD', pct: null },
+  'ERO': { tier: 'Mid-Tier Producer' },
+  'ERO.TO': { tier: 'Mid-Tier Producer' },
+  'EVN.AX': { tier: 'Senior Producer' },
+  'FCX': { tier: 'Mega Cap Producer' },
+  'FM.TO': { tier: 'Senior Producer' },
+  'GLEN.L': { tier: 'Mega Cap Producer' },
+  'GMEXICOB.MX': { tier: 'Mega Cap Producer' },
+  'HBM': { tier: 'Senior Producer' },
+  'HBM.TO': { tier: 'Senior Producer' },
+  'III.TO': { tier: 'Mid-Tier Producer' },
+  'IVN.TO': { tier: 'Senior Producer' },
+  'KGH.WA': { tier: 'Senior Producer' },
+  'LUN.TO': { tier: 'Senior Producer' },
+  'MINSURI1': { tier: 'Mid-Tier Producer', current: 'TBD', ath: 'TBD', pct: null },
+  'NDA.DE': { tier: 'Senior Producer' },
+  'NEM': { tier: 'Mega Cap Producer' },
+  'NEXA': { tier: 'Mid-Tier Producer' },
+  'PE&OLES* MX': { current: 'TBD', ath: 'TBD', pct: null },
+  'PX PM': { current: 'TBD', ath: 'TBD', pct: null },
+  'RIO': { tier: 'Mega Cap Producer' },
+  'S32.AX': { tier: 'Senior Producer' },
+  'SCCO': { tier: 'Mega Cap Producer' },
+  'SFR.AX': { tier: 'Senior Producer' },
+  'TECK': { tier: 'Senior Producer' },
+  'TECK-B.TO': { tier: 'Senior Producer' },
+  'TGB': { tier: 'Mid-Tier Producer' },
+  'VALE': { tier: 'Mega Cap Producer' },
+};
+
+function loadCopperETFData() {
+  const copxData = [
+    {ticker:'BHP.AX', name:'BHP GROUP LTD', weight:'5.65%'},
+    {ticker:'AAL.L', name:'ANGLO AMERICAN PLC', weight:'5.14%'},
+    {ticker:'TECK-B.TO', name:'TECK RESOURCES LTD-CLS B', weight:'5.12%'},
+    {ticker:'ANTO.L', name:'ANTOFAGASTA PLC', weight:'5.08%'},
+    {ticker:'BOL.ST', name:'BOLIDEN AB', weight:'5.02%'},
+    {ticker:'2899.HK', name:'ZIJIN MINING GROUP CO LTD-H', weight:'4.95%'},
+    {ticker:'GLEN.L', name:'GLENCORE PLC', weight:'4.91%'},
+    {ticker:'HBM.TO', name:'HUDBAY MINERALS INC', weight:'4.82%'},
+    {ticker:'LUN.TO', name:'LUNDIN MINING CORP', weight:'4.62%'},
+    {ticker:'FCX', name:'FREEPORT-MCMORAN INC', weight:'4.56%'},
+    {ticker:'FM.TO', name:'FIRST QUANTUM MINERALS LTD', weight:'4.50%'},
+    {ticker:'SCCO', name:'SOUTHERN COPPER CORP', weight:'4.49%'},
+    {ticker:'5713.T', name:'SUMITOMO METAL MINING CO LTD', weight:'4.42%'},
+    {ticker:'KGH.WA', name:'KGHM POLSKA MIEDZ SA', weight:'4.15%'},
+    {ticker:'SFR.AX', name:'SANDFIRE RESOURCES LTD', weight:'3.79%'},
+    {ticker:'2099.HK', name:'CHINA GOLD INTERNATIONAL RES', weight:'3.02%'},
+    {ticker:'CS.TO', name:'CAPSTONE COPPER CORP', weight:'2.71%'},
+    {ticker:'1208.HK', name:'MMG LTD', weight:'2.40%'},
+    {ticker:'IVN.TO', name:'IVANHOE MINES LTD-CL A', weight:'2.37%'},
+    {ticker:'NDA.DE', name:'AURUBIS AG', weight:'2.17%'},
+    {ticker:'5711.T', name:'MITSUBISHI MATERIALS CORP', weight:'2.00%'},
+    {ticker:'0358.HK', name:'JIANGXI COPPER CO LTD-H', weight:'1.69%'},
+    {ticker:'ERO.TO', name:'ERO COPPER CORP', weight:'1.42%'},
+    {ticker:'TGB', name:'TREKOR METALS LTD', weight:'1.41%'},
+    {ticker:'3939.HK', name:'WANGUO GOLD GROUP LTD', weight:'1.33%'},
+    {ticker:'ALS.TO', name:'ALTIUS MINERALS CORPORATION', weight:'1.13%'},
+    {ticker:'1258.HK', name:'CHINA NONFERROUS MINING CORP', weight:'1.11%'},
+    {ticker:'NGEX.TO', name:'NGEX MINERALS LTD', weight:'1.07%'},
+    {ticker:'ATYM.L', name:'ATALAYA MINING COPPER SA', weight:'0.90%'},
+    {ticker:'1322.SR', name:'AL MASANE AL KOBRA MINING CO', weight:'0.57%'},
+    {ticker:'FFM.AX', name:'FIREFLY METALS LTD', weight:'0.55%'},
+    {ticker:'ARG.TO', name:'AMERIGO RESOURCES LTD', weight:'0.45%'},
+    {ticker:'1515.T', name:'NITTETSU MINING CO LTD', weight:'0.43%'},
+    {ticker:'IE', name:'IVANHOE ELECTRIC INC / US', weight:'0.42%'},
+    {ticker:'CNL.TO', name:'COLLECTIVE MINING LTD', weight:'0.35%'},
+    {ticker:'OM.TO', name:'OSISKO METALS INC', weight:'0.33%'},
+    {ticker:'SLS.TO', name:'SOLARIS RESOURCES INC', weight:'0.33%'},
+    {ticker:'DVP.AX', name:'DEVELOP GLOBAL LTD', weight:'0.28%'},
+    {ticker:'FDY.TO', name:'FARADAY COPPER CORP', weight:'0.17%'},
+    {ticker:'NDM.TO', name:'NORTHERN DYNASTY MINERALS', weight:'0.11%'},
+    {ticker:'VALX.V', name:'VALIENTE RESOURCES INC', weight:'0.05%'},
+  ];
+  const copjData = [
+    {ticker:'MINSURI1', name:'Minsur SA', weight:'5.32%'},
+    {ticker:'ATYM.L', name:'ATALAYA MINING COPPER SA', weight:'4.79%'},
+    {ticker:'TGB', name:'Trekor Metals Ltd.', weight:'4.72%'},
+    {ticker:'FFM.AX', name:'FireFly Metals Ltd.', weight:'4.71%'},
+    {ticker:'ARG.TO', name:'Amerigo Resources Ltd.', weight:'4.45%'},
+    {ticker:'PUCOBRE.SN', name:'Sociedad Punta del Cobre SA', weight:'4.09%'},
+    {ticker:'ERO.TO', name:'ERO Copper Corp.', weight:'4.08%'},
+    {ticker:'SLS.TO', name:'Solaris Resources Inc.', weight:'3.67%'},
+    {ticker:'OM.TO', name:'Osisko Metals Inc.', weight:'3.67%'},
+    {ticker:'IE', name:'Ivanhoe Electric Inc. / US', weight:'3.54%'},
+    {ticker:'FDY.TO', name:'Faraday Copper Corp.', weight:'3.40%'},
+    {ticker:'VISC.ST', name:'Gruvaktiebolaget Viscaria', weight:'2.61%'},
+    {ticker:'MARI.TO', name:'Marimaca Copper Corp.', weight:'2.26%'},
+    {ticker:'REG.V', name:'Regulus Resources Inc.', weight:'2.12%'},
+    {ticker:'ATX.TO', name:'Atex Resources Inc.', weight:'2.08%'},
+    {ticker:'AAZ.L', name:'Anglo Asian Mining PLC', weight:'2.02%'},
+    {ticker:'PX PM', name:'Philex Mining Corp.', weight:'1.95%'},
+    {ticker:'AIS.AX', name:'Aeris Resources Ltd.', weight:'1.92%'},
+    {ticker:'AT PM', name:'Atlas Consolidated Mining & Development Corp.', weight:'1.90%'},
+    {ticker:'ALDE.V', name:'Aldebaran Resources Inc.', weight:'1.83%'},
+    {ticker:'A1M.AX', name:'AIC Mines Ltd.', weight:'1.82%'},
+    {ticker:'PCU.V', name:'PECOY COPPER Corp.', weight:'1.73%'},
+    {ticker:'KRY.V', name:'Koryx Copper SA', weight:'1.70%'},
+    {ticker:'III.TO', name:'Imperial Metals Corp.', weight:'1.65%'},
+    {ticker:'CAML.L', name:'Central Asia Metals PLC', weight:'1.60%'},
+    {ticker:'BIG.V', name:'Hercules Metals Corp.', weight:'1.57%'},
+    {ticker:'ECU.V', name:'Element 29 Resources Inc.', weight:'1.35%'},
+    {ticker:'TMQ', name:'Trilogy Metals Inc.', weight:'1.31%'},
+    {ticker:'MOON.V', name:'Blue Moon Metals Inc.', weight:'1.31%'},
+    {ticker:'ETG.TO', name:'Entree Resources Ltd.', weight:'1.21%'},
+    {ticker:'PML.V', name:'Panoro Minerals Ltd.', weight:'1.07%'},
+    {ticker:'29M.AX', name:'29Metals Ltd.', weight:'0.99%'},
+    {ticker:'ANDC.V', name:'Andina Copper Corp.', weight:'0.97%'},
+    {ticker:'HCH.AX', name:'Hot Chili Ltd.', weight:'0.94%'},
+    {ticker:'CBE.AX', name:'Cobre Ltd.', weight:'0.93%'},
+    {ticker:'KGL.AX', name:'KGL Resources Ltd.', weight:'0.78%'},
+    {ticker:'KAN.AX', name:'Kantra Copper Ltd.', weight:'0.77%'},
+    {ticker:'KCP.V', name:'King Copper Discovery Corp.', weight:'0.76%'},
+    {ticker:'GCU.TO', name:'Gunnison Copper Corp.', weight:'0.70%'},
+    {ticker:'PSC.AX', name:'Prospect Resources Ltd.', weight:'0.63%'},
+    {ticker:'LA.V', name:'Los Andes Copper Ltd.', weight:'0.63%'},
+    {ticker:'KFR.V', name:'Kingfisher Metals Corp.', weight:'0.62%'},
+    {ticker:'AHR.V', name:'Amarc Resources Ltd.', weight:'0.61%'},
+    {ticker:'CUU.V', name:'Copper Fox Metals Inc.', weight:'0.54%'},
+    {ticker:'GLAD.V', name:'Gladiator Metals Corp.', weight:'0.53%'},
+    {ticker:'FTZ.V', name:'Fitzroy Minerals Inc.', weight:'0.51%'},
+    {ticker:'CPR.JO', name:'Copper 360 Ltd.', weight:'0.51%'},
+    {ticker:'CAM.V', name:'Cascadia Minerals Ltd.', weight:'0.46%'},
+    {ticker:'BRO.V', name:'Barksdale Resources Corp.', weight:'0.45%'},
+    {ticker:'CYM.AX', name:'Cyprium Metals Ltd.', weight:'0.44%'},
+    {ticker:'OCO.V', name:'Oroco Resource Corp.', weight:'0.42%'},
+    {ticker:'CGNT.V', name:'Copper Giant Resources Corp.', weight:'0.42%'},
+    {ticker:'MMA.V', name:'Midnight Sun Mining Corp.', weight:'0.38%'},
+    {ticker:'0661.HK', name:'China Daye Non-Ferrous Metals Mining Ltd.', weight:'0.37%'},
+    {ticker:'CVV.AX', name:'Caravel Minerals Ltd.', weight:'0.35%'},
+    {ticker:'AR1.AX', name:'Austral Resources Australia Ltd.', weight:'0.34%'},
+    {ticker:'SCMI.V', name:'Selkirk Copper Mines Inc.', weight:'0.30%'},
+    {ticker:'KDK.V', name:'Kodiak Copper Corp.', weight:'0.29%'},
+    {ticker:'INTR.V', name:'Intrepid Metals Corp.', weight:'0.29%'},
+    {ticker:'COD.AX', name:'Coda Minerals Ltd.', weight:'0.27%'},
+    {ticker:'CENT.V', name:'Centauri Minerals Inc.', weight:'0.27%'},
+    {ticker:'COPR.TO', name:'Coppernico Metals Inc.', weight:'0.25%'},
+    {ticker:'SAG.V', name:'Sterling Metals Corp.', weight:'0.22%'},
+    {ticker:'VCU.V', name:'Vizsla Copper Corp.', weight:'0.20%'},
+    {ticker:'EDCU.TO', name:'Edge Copper Corp.', weight:'0.19%'},
+    {ticker:'TNC.AX', name:'True North Copper Ltd.', weight:'0.17%'},
+    {ticker:'STCU.CN', name:'Star Copper Corp.', weight:'0.15%'},
+  ];
+  const coppData = [
+    {ticker:'FCX', name:'Freeport-McMoRan Inc.', weight:'23.93%'},
+    {ticker:'TECK', name:'Teck Resources Ltd.', weight:'11.54%'},
+    {ticker:'ANTO.L', name:'Antofagasta PLC', weight:'8.45%'},
+    {ticker:'COP-U.TO', name:'Sprott Physical Copper Trust', weight:'5.69%'},
+    {ticker:'HBM', name:'Hudbay Minerals Inc.', weight:'4.91%'},
+    {ticker:'SCCO', name:'Southern Copper Corp.', weight:'4.86%'},
+    {ticker:'LUN.TO', name:'Lundin Mining Corp.', weight:'4.57%'},
+    {ticker:'KGH.WA', name:'KGHM Polska Miedz SA', weight:'4.13%'},
+    {ticker:'FM.TO', name:'First Quantum Minerals Ltd.', weight:'3.96%'},
+    {ticker:'SFR.AX', name:'Sandfire Resources Ltd.', weight:'3.06%'},
+    {ticker:'CS.TO', name:'Capstone Copper Corp.', weight:'2.66%'},
+    {ticker:'AMMN.JK', name:'Amman Mineral Internasional PT', weight:'2.47%'},
+    {ticker:'1208.HK', name:'MMG Ltd.', weight:'2.33%'},
+    {ticker:'IVN.TO', name:'Ivanhoe Mines Ltd.', weight:'1.86%'},
+    {ticker:'ERO', name:'ERO Copper Corp.', weight:'1.27%'},
+    {ticker:'TGB', name:'Trekor Metals Ltd.', weight:'1.25%'},
+    {ticker:'INDA', name:'iShares MSCI India ETF', weight:'1.24%'},
+    {ticker:'MINSURI1', name:'Minsur SA', weight:'1.09%'},
+    {ticker:'NGEX.TO', name:'NGEx Minerals Ltd.', weight:'1.08%'},
+    {ticker:'ATYM.L', name:'ATALAYA MINING COPPER SA', weight:'0.90%'},
+    {ticker:'CVERDEC1', name:'Sociedad Minera Cerro Verde SAA', weight:'0.59%'},
+    {ticker:'FFM.AX', name:'FireFly Metals Ltd.', weight:'0.46%'},
+    {ticker:'ARG.TO', name:'Amerigo Resources Ltd.', weight:'0.42%'},
+    {ticker:'PUCOBRE.SN', name:'Sociedad Punta del Cobre SA', weight:'0.41%'},
+    {ticker:'IE', name:'Ivanhoe Electric Inc. / US', weight:'0.38%'},
+    {ticker:'SLS.TO', name:'Solaris Resources Inc.', weight:'0.35%'},
+    {ticker:'OM.TO', name:'Osisko Metals Inc.', weight:'0.35%'},
+    {ticker:'FDY.TO', name:'Faraday Copper Corp.', weight:'0.33%'},
+    {ticker:'VISC.ST', name:'Gruvaktiebolaget Viscaria', weight:'0.25%'},
+    {ticker:'MARI.TO', name:'Marimaca Copper Corp.', weight:'0.22%'},
+    {ticker:'REG.V', name:'Regulus Resources Inc.', weight:'0.21%'},
+    {ticker:'ATX.TO', name:'Atex Resources Inc.', weight:'0.20%'},
+    {ticker:'AAZ.L', name:'Anglo Asian Mining PLC', weight:'0.20%'},
+    {ticker:'PX PM', name:'Philex Mining Corp.', weight:'0.19%'},
+    {ticker:'AIS.AX', name:'Aeris Resources Ltd.', weight:'0.19%'},
+    {ticker:'AT PM', name:'Atlas Consolidated Mining & Development Corp.', weight:'0.18%'},
+    {ticker:'A1M.AX', name:'AIC Mines Ltd.', weight:'0.18%'},
+    {ticker:'ALDE.V', name:'Aldebaran Resources Inc.', weight:'0.18%'},
+    {ticker:'PCU.V', name:'PECOY COPPER Corp.', weight:'0.17%'},
+    {ticker:'KRY.V', name:'Koryx Copper SA', weight:'0.17%'},
+    {ticker:'III.TO', name:'Imperial Metals Corp.', weight:'0.16%'},
+    {ticker:'CAML.L', name:'Central Asia Metals PLC', weight:'0.15%'},
+    {ticker:'BIG.V', name:'Hercules Metals Corp.', weight:'0.15%'},
+    {ticker:'ECU.V', name:'Element 29 Resources Inc.', weight:'0.13%'},
+    {ticker:'MOON.V', name:'Blue Moon Metals Inc.', weight:'0.13%'},
+    {ticker:'TMQ', name:'Trilogy Metals Inc.', weight:'0.13%'},
+    {ticker:'ETG.TO', name:'Entree Resources Ltd.', weight:'0.12%'},
+    {ticker:'PML.V', name:'Panoro Minerals Ltd.', weight:'0.10%'},
+    {ticker:'29M.AX', name:'29Metals Ltd.', weight:'0.10%'},
+    {ticker:'ANDC.V', name:'Andina Copper Corp.', weight:'0.09%'},
+    {ticker:'HCH.AX', name:'Hot Chili Ltd.', weight:'0.09%'},
+    {ticker:'CBE.AX', name:'Cobre Ltd.', weight:'0.09%'},
+    {ticker:'KAN.AX', name:'Kantra Copper Ltd.', weight:'0.08%'},
+    {ticker:'KCP.V', name:'King Copper Discovery Corp.', weight:'0.07%'},
+    {ticker:'GCU.TO', name:'Gunnison Copper Corp.', weight:'0.07%'},
+    {ticker:'PSC.AX', name:'Prospect Resources Ltd.', weight:'0.06%'},
+    {ticker:'LA.V', name:'Los Andes Copper Ltd.', weight:'0.06%'},
+    {ticker:'KFR.V', name:'Kingfisher Metals Corp.', weight:'0.06%'},
+    {ticker:'AHR.V', name:'Amarc Resources Ltd.', weight:'0.06%'},
+    {ticker:'KGL.AX', name:'KGL Resources Ltd.', weight:'0.06%'},
+    {ticker:'FTZ.V', name:'Fitzroy Minerals Inc.', weight:'0.05%'},
+    {ticker:'CUU.V', name:'Copper Fox Metals Inc.', weight:'0.05%'},
+    {ticker:'GLAD.V', name:'Gladiator Metals Corp.', weight:'0.05%'},
+    {ticker:'CPR.JO', name:'Copper 360 Ltd.', weight:'0.05%'},
+    {ticker:'VALX.V', name:'Valiente Resources Inc.', weight:'0.05%'},
+    {ticker:'CYM.AX', name:'Cyprium Metals Ltd.', weight:'0.04%'},
+    {ticker:'OCO.V', name:'Oroco Resource Corp.', weight:'0.04%'},
+    {ticker:'CGNT.V', name:'Copper Giant Resources Corp.', weight:'0.04%'},
+    {ticker:'MMA.V', name:'Midnight Sun Mining Corp.', weight:'0.04%'},
+    {ticker:'0661.HK', name:'China Daye Non-Ferrous Metals Mining Ltd.', weight:'0.04%'},
+    {ticker:'CVV.AX', name:'Caravel Minerals Ltd.', weight:'0.03%'},
+    {ticker:'AR1.AX', name:'Austral Resources Australia Ltd.', weight:'0.03%'},
+    {ticker:'SCMI.V', name:'Selkirk Copper Mines Inc.', weight:'0.03%'},
+    {ticker:'KDK.V', name:'Kodiak Copper Corp.', weight:'0.02%'},
+    {ticker:'INTR.V', name:'Intrepid Metals Corp.', weight:'0.02%'},
+    {ticker:'VCU.V', name:'Vizsla Copper Corp.', weight:'0.02%'},
+    {ticker:'SAG.V', name:'Sterling Metals Corp.', weight:'0.01%'},
+    {ticker:'BRO.V', name:'Barksdale Resources Corp.', weight:'0.01%'},
+    {ticker:'CENT.V', name:'Centauri Minerals Inc.', weight:'0.00%'},
+  ];
+  const copaData = [
+    {ticker:'000060.SZ', name:'Shenzhen Zhongjin Lingnan Nonfemet Co Ltd', weight:'0.91%'},
+    {ticker:'1208.HK', name:'MMG Ltd', weight:'2.25%'},
+    {ticker:'1258.HK', name:'China Nonferrous Mining Corp Ltd', weight:'2.34%'},
+    {ticker:'1515.T', name:'Nittetsu Mining Co Ltd', weight:'1.63%'},
+    {ticker:'29M.AX', name:'29Metals Ltd', weight:'0.84%'},
+    {ticker:'301219.SZ', name:'Ganzhou Teng Yuan Cobalt New Material Co Ltd', weight:'1.62%'},
+    {ticker:'301500.SZ', name:'Guangdong Feinan Resources Recycling Co Ltd', weight:'1.94%'},
+    {ticker:'301511.SZ', name:'Jiujiang Defu Technology Co Ltd', weight:'2.94%'},
+    {ticker:'5711.T', name:'Mitsubishi Materials Corp', weight:'0.99%'},
+    {ticker:'600362.SS', name:'Jiangxi Copper Co Ltd', weight:'2.35%'},
+    {ticker:'AAL.L', name:'Anglo American PLC', weight:'4.67%'},
+    {ticker:'AIS.AX', name:'Aeris Resources Ltd', weight:'1.46%'},
+    {ticker:'ALS.TO', name:'Altius Minerals Corp', weight:'0.97%'},
+    {ticker:'ANTO.L', name:'Antofagasta PLC', weight:'3.23%'},
+    {ticker:'ASM.TO', name:'Avino Silver & Gold Mines Ltd', weight:'0.80%'},
+    {ticker:'ATYM.L', name:'ATALAYA MINING COPPER SA', weight:'2.85%'},
+    {ticker:'BHP.AX', name:'BHP Group Ltd', weight:'5.30%'},
+    {ticker:'BOL.ST', name:'Boliden AB', weight:'1.73%'},
+    {ticker:'BVN', name:'Cia de Minas Buenaventura SAA', weight:'1.09%'},
+    {ticker:'CAML.L', name:'Central Asia Metals PLC', weight:'1.44%'},
+    {ticker:'CGG.TO', name:'China Gold International Resources Corp Ltd', weight:'1.01%'},
+    {ticker:'CHN.AX', name:'Chalice Mining Ltd', weight:'0.96%'},
+    {ticker:'CNL.TO', name:'Collective Mining Ltd', weight:'0.79%'},
+    {ticker:'CS.TO', name:'Capstone Copper Corp', weight:'2.35%'},
+    {ticker:'ERO.TO', name:'ERO Copper Corp', weight:'2.00%'},
+    {ticker:'FCX', name:'Freeport-McMoRan Inc', weight:'8.86%'},
+    {ticker:'FM.TO', name:'First Quantum Minerals Ltd', weight:'3.18%'},
+    {ticker:'GLEN.L', name:'Glencore PLC', weight:'5.73%'},
+    {ticker:'GOLD.TO', name:'GoldMining Inc', weight:'0.31%'},
+    {ticker:'HBM.TO', name:'Hudbay Minerals Inc', weight:'1.91%'},
+    {ticker:'HCH.AX', name:'Hot Chili Ltd', weight:'0.68%'},
+    {ticker:'IE', name:'Ivanhoe Electric Inc / US', weight:'1.09%'},
+    {ticker:'III.TO', name:'Imperial Metals Corp', weight:'0.83%'},
+    {ticker:'IVN.TO', name:'Ivanhoe Mines Ltd', weight:'2.10%'},
+    {ticker:'JLP.L', name:'Jubilee Metals Group PLC', weight:'0.23%'},
+    {ticker:'KAN.AX', name:'Kantra Copper Ltd', weight:'0.46%'},
+    {ticker:'LUN.TO', name:'Lundin Mining Corp', weight:'3.56%'},
+    {ticker:'LUNR.TO', name:'LunR Royalties Corp', weight:'1.44%'},
+    {ticker:'NDA.DE', name:'Aurubis AG', weight:'1.96%'},
+    {ticker:'NGEX.TO', name:'NGEx Minerals Ltd', weight:'1.83%'},
+    {ticker:'PNPN.V', name:'Power Metallic Mines Inc', weight:'0.30%'},
+    {ticker:'SCCO', name:'Southern Copper Corp', weight:'3.36%'},
+    {ticker:'SFR.AX', name:'Sandfire Resources Ltd', weight:'2.60%'},
+    {ticker:'SLS.TO', name:'Solaris Resources Inc', weight:'1.71%'},
+    {ticker:'TECK-B.TO', name:'Teck Resources Ltd', weight:'3.97%'},
+    {ticker:'TKO.TO', name:'Trekor Metals Ltd', weight:'2.66%'},
+    {ticker:'TLO.TO', name:'Talon Metals Corp', weight:'1.05%'},
+    {ticker:'USGO', name:'US Goldmining Inc', weight:'0.41%'},
+    {ticker:'WA1.AX', name:'WA1 Resources Ltd', weight:'0.72%'},
+  ];
+  const icopData = [
+    {ticker:'BHP.AX', name:'BHP GROUP LTD', weight:'9.11%'},
+    {ticker:'AAL.L', name:'ANGLO AMERICAN PLC', weight:'9.07%'},
+    {ticker:'GMEXICOB.MX', name:'GRUPO MEXICO B', weight:'8.54%'},
+    {ticker:'FCX', name:'FREEPORT MCMORAN INC', weight:'7.81%'},
+    {ticker:'TECK-B.TO', name:'TECK RESOURCES SUBORDINATE VOTING', weight:'6.10%'},
+    {ticker:'NEM', name:'NEWMONT', weight:'5.88%'},
+    {ticker:'SCCO', name:'SOUTHERN COPPER CORP', weight:'4.57%'},
+    {ticker:'ANTO.L', name:'ANTOFAGASTA PLC', weight:'4.46%'},
+    {ticker:'LUN.TO', name:'LUNDIN MINING', weight:'4.17%'},
+    {ticker:'FM.TO', name:'FIRST QUANTUM MINERALS', weight:'3.71%'},
+    {ticker:'RIO', name:'RIO TINTO ADR REPTG ONE', weight:'3.33%'},
+    {ticker:'ABX.TO', name:'BARRICK MINING', weight:'3.32%'},
+    {ticker:'GLEN.L', name:'GLENCORE PLC', weight:'3.23%'},
+    {ticker:'HBM.TO', name:'HUDBAY MINERALS', weight:'2.84%'},
+    {ticker:'KGH.WA', name:'KGHM POLSKA MIEDZ SA', weight:'2.75%'},
+    {ticker:'VALE', name:'VALE ADR REPRESENTING ONE', weight:'2.23%'},
+    {ticker:'SFR.AX', name:'SANDFIRE RESOURCES', weight:'2.01%'},
+    {ticker:'CGG.TO', name:'CHINA GOLD INTERNATIONAL RESOURCES', weight:'1.56%'},
+    {ticker:'CS.TO', name:'CAPSTONE COPPER CORP', weight:'1.47%'},
+    {ticker:'1208.HK', name:'MMG LTD', weight:'1.21%'},
+    {ticker:'IVN.TO', name:'IVANHOE MINES CLASS A', weight:'1.07%'},
+    {ticker:'AUGO', name:'AURA MINERALS INC', weight:'1.03%'},
+    {ticker:'EVN.AX', name:'EVOLUTION MINING', weight:'1.03%'},
+    {ticker:'S32.AX', name:'SOUTH32', weight:'0.78%'},
+    {ticker:'ERO.TO', name:'ERO COPPER', weight:'0.76%'},
+    {ticker:'TKO.TO', name:'TREKOR METALS', weight:'0.75%'},
+    {ticker:'1258.HK', name:'CHINA NONFERROUS MINING CORPORATIO', weight:'0.60%'},
+    {ticker:'NGEX.TO', name:'NGEX MINERALS', weight:'0.58%'},
+    {ticker:'2POINTZERO AD', name:'TWO POINT ZERO GROUP', weight:'0.52%'},
+    {ticker:'ATYM.L', name:'ATALAYA MINING COPPER SA', weight:'0.49%'},
+    {ticker:'PE&OLES* MX', name:'INDUST PENOLES', weight:'0.38%'},
+    {ticker:'1515.T', name:'NITTETSU MINING LTD', weight:'0.34%'},
+    {ticker:'601899.SS', name:'ZIJIN MINING GROUP LTD A', weight:'0.27%'},
+    {ticker:'FFM.AX', name:'FIREFLY METALS LTD', weight:'0.26%'},
+    {ticker:'ARG.TO', name:'AMERIGO RESOURCES LTD', weight:'0.26%'},
+    {ticker:'1322.SR', name:'AL MASANE AL KOBRA MINING', weight:'0.25%'},
+    {ticker:'ASM.TO', name:'AVINO SILVER AND GOLD MINES LTD', weight:'0.23%'},
+    {ticker:'AMMN.JK', name:'AMMAN MINERAL INTERNASIONAL', weight:'0.20%'},
+    {ticker:'601168.SS', name:'WESTERN MINING LTD A', weight:'0.19%'},
+    {ticker:'OM.TO', name:'OSISKO METALS INC', weight:'0.19%'},
+    {ticker:'600362.SS', name:'JIANGXI COPPER LTD A', weight:'0.19%'},
+    {ticker:'FDY.TO', name:'FARADAY COPPER CORP', weight:'0.19%'},
+    {ticker:'SLS.TO', name:'SOLARIS RESOURCES', weight:'0.18%'},
+    {ticker:'VISC.ST', name:'GRUVAKTIEBOLAGET VISCARIA CLASS B', weight:'0.14%'},
+    {ticker:'MARI.TO', name:'MARIMACA COPPER', weight:'0.12%'},
+    {ticker:'603993.SS', name:'CHINA MOLYBDENUM A', weight:'0.11%'},
+    {ticker:'III.TO', name:'IMPERIAL METALS', weight:'0.11%'},
+    {ticker:'601212.SS', name:'BAIYIN NONFERROUS GROUP LTD A', weight:'0.10%'},
+    {ticker:'AT PM', name:'ATLAS CONSOLIDATED MINING AND DEVE', weight:'0.10%'},
+    {ticker:'AIS.AX', name:'AERIS RESOURCES LTD', weight:'0.10%'},
+    {ticker:'ATX.TO', name:'ATEX RESOURCES', weight:'0.10%'},
+    {ticker:'A1M.AX', name:'AIC MINES LTD', weight:'0.10%'},
+    {ticker:'000878.SZ', name:'YUNNAN COPPER LTD A', weight:'0.10%'},
+    {ticker:'LMCU.TO', name:'LUMINA METALS CORP', weight:'0.10%'},
+    {ticker:'603979.SS', name:'JCHX MINING MANAGEMENT LTD A', weight:'0.09%'},
+    {ticker:'CAML.L', name:'CENTRAL ASIA METALS PLC', weight:'0.09%'},
+    {ticker:'WRN.TO', name:'WESTERN COPPER AND GOLD CORP', weight:'0.09%'},
+    {ticker:'600711.SS', name:'CHENGTUN MINING GROUP LTD A', weight:'0.08%'},
+    {ticker:'NDM.TO', name:'NORTHERN DYNASTY MINERALS', weight:'0.06%'},
+    {ticker:'000737.SZ', name:'NORTH COPPER LTD A', weight:'0.06%'},
+    {ticker:'CBE.AX', name:'COBRE LTD', weight:'0.06%'},
+    {ticker:'600490.SS', name:'PENGXIN INTERNATIONAL MINING LTD A', weight:'0.03%'},
+    {ticker:'NEXA', name:'NEXA RESOURCES SA', weight:'0.03%'},
+    {ticker:'VALX.V', name:'VALIENTE RESOURCES', weight:'0.00%'},
+  ];
+
+  renderTable('copx', copxData);
+  renderTable('copj', copjData);
+  renderTable('copp', coppData);
+  renderTable('copa', copaData);
+  renderTable('icop', icopData);
+
+  COPPER_CLASSES.forEach(etf => {
+    const table = document.getElementById(`table-${etf}`);
+    table.querySelectorAll('thead th').forEach((th, i) => {
+      th.addEventListener('click', () => handleSort(etf, i));
+    });
+    const filterRow = document.createElement('tr');
+    filterRow.className = 'filter-row';
+    ['', 'Ticker', 'Company', 'Tier', 'Price', 'High', '% Below', 'Weight'].forEach((_, i) => {
+      const td = document.createElement('td');
+      if (i > 0) {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.placeholder = i === 6 ? '<10, >30, <=5…' : 'Filter…';
+        inp.className = 'col-filter';
+        inp.addEventListener('input', e => handleFilter(etf, i, e.target.value));
+        td.appendChild(inp);
+      }
+      filterRow.appendChild(td);
+    });
+    if (!table.querySelector('.filter-row')) table.querySelector('thead').appendChild(filterRow);
+  });
+}
+
+function showCopperTab(name) {
+  document.querySelectorAll('#copper-section .tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#copper-section .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelector('#copper-section .tab-btn.' + name).classList.add('active');
+}
+
+const knownData = Object.assign({}, goldKnownData, silverKnownData, copperKnownData);
 
 function loadSilverETFData() {
   const siljData = [
@@ -1755,6 +2411,7 @@ function setMetal(metal) {
 // Initialize both metals on load - script is at end of body so DOM is ready
 loadETFData();
 loadSilverETFData();
+loadCopperETFData();
 
 // Live ETF hero price refresh (Current / 52-Wk High / % Below)
 const API_BASE  = 'https://miners-api.pages1234.workers.dev';
@@ -1869,6 +2526,7 @@ function refreshEtfs(mode) {
       let classes = Object.keys(d.etfs);
       if (mode === 'gold') classes = GOLD_CLASSES;
       else if (mode === 'silver') classes = SILVER_CLASSES;
+      else if (mode === 'copper') classes = COPPER_CLASSES;
       classes.forEach(cls => { if (d.etfs[cls]) updateEtfHero(cls, d.etfs[cls]); });
       progress.textContent = '';
       setApiStatus(true);
@@ -1884,6 +2542,7 @@ function refreshEtfs(mode) {
   // Button semantics: ETF = heroes only, Gold/Silver = those stocks, All = everything
   if (mode === 'gold')        refreshAllStocks(GOLD_CLASSES);
   else if (mode === 'silver') refreshAllStocks(SILVER_CLASSES);
+  else if (mode === 'copper') refreshAllStocks(COPPER_CLASSES);
   else if (mode === 'all')    refreshAllStocks();
 }
 
