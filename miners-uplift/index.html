@@ -2503,6 +2503,8 @@ function updateEtfHero(cls, data) {
       card.querySelector('.value').textContent = athStr;
       const p = card.querySelector('p');
       if (p) p.textContent = '% Below: ' + pctStr;
+    } else if (h3.textContent === 'Expense Ratio' && data.expense != null) {
+      card.querySelector('.value').textContent = data.expense.toFixed(2) + '%';
     } else if (h3.textContent === 'AUM' && data.aum != null) {
       card.querySelector('.value').textContent = formatAum(data.aum);
       const p = card.querySelector('p');

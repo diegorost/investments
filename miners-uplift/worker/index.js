@@ -65,19 +65,24 @@ async function getYahooAuth() {
   return yahooAuth;
 }
 
-// ETF total assets (AUM) in USD, or null if unavailable.
-async function fetchAum(ticker) {
+// ETF total assets (AUM, USD) and expense ratio (%), each null if unavailable.
+async function fetchFundInfo(ticker) {
   try {
     const { cookie, crumb } = await getYahooAuth();
-    const url = `https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(ticker)}?modules=summaryDetail&crumb=${encodeURIComponent(crumb)}`;
+    const url = `https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(ticker)}?modules=summaryDetail,fundProfile&crumb=${encodeURIComponent(crumb)}`;
     const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0", Cookie: cookie } });
     const d = await r.json();
-    const v = d.quoteSummary.result[0].summaryDetail.totalAssets;
-    const n = v && v.raw;
-    return Number.isFinite(n) ? n : null;
+    const res = d.quoteSummary.result[0];
+    const a = res.summaryDetail && res.summaryDetail.totalAssets;
+    const e = res.fundProfile && res.fundProfile.feesExpensesInvestment &&
+      res.fundProfile.feesExpensesInvestment.annualReportExpenseRatio;
+    return {
+      aum: a && Number.isFinite(a.raw) ? a.raw : null,
+      expense: e && Number.isFinite(e.raw) ? round2(e.raw * 100) : null,
+    };
   } catch {
     yahooAuth = null;
-    return null;
+    return { aum: null, expense: null };
   }
 }
 
@@ -92,8 +97,8 @@ export default {
     if (url.pathname === "/api/etf-prices") {
       const entries = await Promise.all(
         Object.entries(ETFS).map(async ([cls, ticker]) => {
-          const [q, aum] = await Promise.all([fetchQuote(ticker), fetchAum(ticker)]);
-          return [cls, { ...q, aum }];
+          const [q, info] = await Promise.all([fetchQuote(ticker), fetchFundInfo(ticker)]);
+          return [cls, { ...q, ...info }];
         })
       );
       return new Response(JSON.stringify({ etfs: Object.fromEntries(entries) }), {
