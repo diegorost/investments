@@ -29,7 +29,7 @@ Dashboard estático de ETFs de empresas mineras, organizado en tres pestañas de
 
 Los precios vienen del Worker (`worker/`) sobre Yahoo Finance: `/api/etf-prices` devuelve precio, máximo de 52 semanas y AUM (`totalAssets`, que requiere cookie y crumb de Yahoo) de cada ETF, y `/api/stock-prices` los precios de los holdings. Si el AUM no está disponible, la página conserva el último valor. Hay botones de refresco por metal y auto-refresco de 15 minutos en horario de mercado de EE.UU.
 
-Los holdings de cobre salen de los CSV de la carpeta `copper/` en la raíz del repo, cada uno con la fecha de su archivo (COPA al 11-dic-2026; el resto al 10-dic-2026). Los holdings sin símbolo en Yahoo (p. ej. Minsur, Cerro Verde, Philex) se muestran con precio `TBD`. Los tiers de cobre son estimados.
+Los holdings de cobre están a la fecha de sus archivos fuente (COPA al 11-dic-2026; el resto al 10-dic-2026). Los holdings sin símbolo en Yahoo (p. ej. Minsur, Cerro Verde, Philex) se muestran con precio `TBD`. Los tiers de cobre son estimados.
 
 ### miners-tracking
 Dashboard en Python (Flask) para seguir la cartera modelo de The Daily Gold Premium (edición #1015, 29-nov-2026) y una lista de recompra (Snowline Gold y New Pacific Metals). Por cada empresa muestra precio actual, máximo de 52 semanas (ATH), % bajo el ATH, tier, cambio de precio (hoy, 5D, 1M, 3M, 6M, YTD, 1Y) mediante un selector, peso en la cartera y rating.
