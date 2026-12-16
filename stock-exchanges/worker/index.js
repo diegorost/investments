@@ -21,15 +21,11 @@ const YAHOO_MARKETS = [
   { name: "US Dollar Index",     ticker: "DX-Y.NYB",  region: "FUTURES", icon: "💵", dec: 3 },
   { name: "Bitcoin",             ticker: "BTC-USD",   region: "FUTURES", icon: "₿" },
   { name: "MXIPSAGC",     ticker: "MXIPSAGC.SN", region: "FUTURES", flag: "cl" },
-  { name: "BOVESPA",      ticker: "^BVSP",    region: "FUTURES", flag: "br" },
-  { name: "MERVAL",       ticker: "^MERV",    region: "FUTURES", flag: "ar" },
   // Forex (1 USD = X) — flags: [base, quote]
   { name: "USD / CLP",           ticker: "USDCLP=X",  region: "FOREX", flags: ["us", "cl"] },
   { name: "USD / EUR",           ticker: "USDEUR=X",  region: "FOREX", flags: ["us", "eu"], dec: 4 },
   { name: "USD / JPY",           ticker: "USDJPY=X",  region: "FOREX", flags: ["us", "jp"] },
   { name: "USD / GBP",           ticker: "USDGBP=X",  region: "FOREX", flags: ["us", "gb"], dec: 4 },
-  { name: "USD / BRL",           ticker: "USDBRL=X",  region: "FOREX", flags: ["us", "br"], dec: 4 },
-  { name: "USD / ARS",           ticker: "USDARS=X",  region: "FOREX", flags: ["us", "ar"] },
   // Miners
   { name: "GDX",   ticker: "GDX",  region: "MINERS", icon: "🥇" },
   { name: "GDXJ",  ticker: "GDXJ", region: "MINERS", icon: "🥇" },
@@ -37,15 +33,13 @@ const YAHOO_MARKETS = [
   { name: "GDXU",  ticker: "GDXU", region: "MINERS", icon: "🥇" },
 
   { name: "NVDA",  ticker: "NVDA",  region: "TECH", icon: "⚙️" },
+  { name: "SOXL",  ticker: "SOXL",  region: "TECH", icon: "⚙️" },
   { name: "MU",    ticker: "MU",    region: "TECH", icon: "💾" },
   { name: "SNDK",  ticker: "SNDK",  region: "TECH", icon: "💾" },
   { name: "WDC",  ticker: "WDC",  region: "TECH", icon: "💾" },
   { name: "STX",  ticker: "STX",  region: "TECH", icon: "💾" },
   { name: "TSMC",  ticker: "TSM",   region: "TECH", icon: "⚙️" },
-  { name: "SKHY",  ticker: "SKHY",  region: "TECH", icon: "⚙️" },
-  { name: "RAM",   ticker: "RAM",   region: "TECH", icon: "💾" },
   { name: "DRAM",  ticker: "DRAM",  region: "TECH", icon: "💾" },
-  { name: "SOXL",  ticker: "SOXL",  region: "TECH", icon: "⚙️" },
   { name: "AVGO",  ticker: "AVGO",  region: "TECH", icon: "⚙️" },
   { name: "MRVL",  ticker: "MRVL",  region: "TECH", icon: "⚙️" },
   { name: "KORU",  ticker: "KORU",  region: "TECH", flag: "kr" },
@@ -56,6 +50,12 @@ const YAHOO_MARKETS = [
   { name: "SPY",   ticker: "SPY",   region: "TECH", flag: "us" },
   { name: "SSO",   ticker: "SSO",   region: "TECH", flag: "us" },
   { name: "UPRO",  ticker: "UPRO",  region: "TECH", flag: "us" },
+  { name: "XLK",   ticker: "XLK",   region: "TECH", icon: "⚙️" },
+  { name: "ROM",   ticker: "ROM",   region: "TECH", icon: "⚙️" },
+  { name: "TECL",  ticker: "TECL",  region: "TECH", icon: "⚙️" },
+  { name: "SMH",   ticker: "SMH",   region: "TECH", icon: "⚙️" },
+  { name: "SOXX",  ticker: "SOXX",  region: "TECH", icon: "⚙️" },
+  { name: "USD",   ticker: "USD",   region: "TECH", icon: "⚙️" },
 ];
 
 
